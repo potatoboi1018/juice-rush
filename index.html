@@ -1069,7 +1069,8 @@ const thOf=e=>e.kind==='bomb'?THREAT[e.sub||'bomb']:THREAT[e.kind]||0;
 function threatNow(){let t=0;for(const e of ents)if(!e.dead)t+=thOf(e);for(const q of queue)t+=THREAT[q.k]||0;return t}
 function budget(){return[5,8,11][Math.min(run.act,2)]+(stg&&stg.type==='elite'?2:0)+(stg&&stg.type==='boss'?3:0)}
 const objCap=()=>[9,11,13][Math.min(run.act,2)]+(stg&&stg.type==='elite'?1:0);
-const NEWE=[{id:'split',act:0,n:'Splitters'},{id:'cluster',act:1,n:'Cluster bombs'},{id:'carrier',act:1,n:'Rot carriers'},{id:'shield',act:2,n:'Shielded bombs'}];
+// Splitters ({id:'split',act:0,n:'Splitters'}) are switched off for now; add them back here to re-enable.
+const NEWE=[{id:'cluster',act:1,n:'Cluster bombs'},{id:'carrier',act:1,n:'Rot carriers'},{id:'shield',act:2,n:'Shielded bombs'}];
 function pickFeatured(type){
  if(type!=='fight'&&type!=='elite')return[];
  if(run.act===0&&run.row<1)return[];
