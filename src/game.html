@@ -183,7 +183,78 @@ h2{font:26px/1.05 'Lilita One',sans-serif;margin:0}
 .cbar .sl canvas{width:32px;height:32px}
 .cbar .sl.em{color:#a08060;font:12px/1.2 Nunito,sans-serif;font-weight:800;padding-left:10px}
 .cbar .sl.lk{background:#e9dcc4;color:#9a8060;font:12px/1.2 Nunito,sans-serif;font-weight:800;padding-left:10px}
-.cbar .tip{font-size:11.5px;color:#7a5a3f;font-weight:800;flex-basis:100%}
+.cbar .tip{font-size:11.5px;color:#7a5a3f;font-weight:800;flex:1;min-width:160px}
+.tabs{display:flex;gap:4px;background:#ead3aa;border-radius:14px;padding:4px}
+.tabs button{border:0;font:16px/1 'Lilita One',sans-serif;padding:8px 14px;border-radius:10px;background:transparent;color:#7a5a3f;cursor:pointer}
+.tabs button.on{background:#fff;color:var(--ink);box-shadow:0 2px 0 #c49a64}
+.dc .vrow{display:flex;align-items:center;gap:6px}.dc .vrow b{font:12px/1 'Lilita One',sans-serif;color:#7a5a3f}
+.dmod{position:absolute;inset:0;z-index:6;display:flex;align-items:center;justify-content:center;padding:calc(env(safe-area-inset-top) + 56px) calc(env(safe-area-inset-right) + 14px) calc(env(safe-area-inset-bottom) + 10px) calc(env(safe-area-inset-left) + 14px);background:#07050fc0;pointer-events:auto;text-align:left}
+.dmod[hidden]{display:none}
+.dmp{position:relative;background:var(--cream);border-radius:20px;padding:12px 16px 14px;width:min(100%,660px);max-height:100%;overflow-y:auto;box-shadow:0 6px 0 #c49a64,0 20px 50px #000a;animation:up .3s cubic-bezier(.2,1.3,.4,1)}
+.dmp .x{position:absolute;top:10px;right:10px;width:36px;height:36px}.dmp .x svg{width:17px;height:17px}
+.dmh{display:flex;gap:14px;align-items:center;padding-right:40px}
+.dmh canvas{width:92px;height:92px;flex:none}
+.dmh p{margin:3px 0 0;font-size:13px;font-weight:800;color:#6a4a30}
+.dmh .rr{font:11px/1 'Lilita One',sans-serif;color:#fff;background:var(--c);padding:4px 8px;border-radius:999px}
+.dmp h4{margin:10px 0 6px;font:16px/1 'Lilita One',sans-serif}
+.vg{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}
+.vt{background:#fff;border-radius:12px;padding:5px 3px 6px;text-align:center;box-shadow:inset 0 0 0 2.5px var(--v),0 3px 0 #ead3aa}
+.vt.no{background:#efe2c8;box-shadow:inset 0 0 0 2px #d8c4a0}
+.vt canvas{width:50px;height:50px;display:block;margin:0 auto}
+.vt b{display:block;font:12.5px/1.1 'Lilita One',sans-serif;color:var(--v)}
+.vt.no b{color:#a08a6a}
+.vt span{display:block;font-size:10.5px;font-weight:800;color:#6a4a30;line-height:1.15}
+.vt.no span{color:#a8936f}
+.dsk{display:flex;align-items:center;gap:10px;background:#fff;border-radius:14px;padding:8px 10px;box-shadow:0 3px 0 #ead3aa}
+.dsk canvas{width:110px;height:40px;flex:none;background:#2a1a12;border-radius:10px}
+.dsk p{margin:0;flex:1;font-size:12px;font-weight:800;color:#6a4a30;line-height:1.4}
+.dsk .no{color:#b0a080}
+.dsk .btn{font-size:15px;padding:9px 12px;flex:none}
+.skp{grid-column:1/-1;display:flex;gap:12px;background:#fff;border-radius:16px;padding:10px;box-shadow:0 4px 0 #ead3aa,inset 0 0 0 3px var(--c)}
+.skp canvas{flex:1.2;min-width:0;height:150px;border-radius:12px;background:#2a1a12}
+.skp .si{flex:1;min-width:0;display:flex;flex-direction:column;gap:6px;align-items:flex-start;text-align:left}
+.skp h3{margin:0;font:19px/1.05 'Lilita One',sans-serif}
+.skp .sub{margin:0;font-size:12px}
+.chips{display:flex;flex-wrap:wrap;gap:5px}
+.chips button{border:0;cursor:pointer;font:12.5px/1 'Lilita One',sans-serif;padding:6px 9px;border-radius:999px;background:#efe2c8;color:#7a5a3f}
+.chips button.on{background:var(--c);color:#fff}
+.chips button.lk:not(.on){opacity:.7}
+.skp .btn{font-size:16px;padding:9px 16px;margin-top:auto}
+.skc{position:relative;border:0;cursor:pointer;font:inherit;color:inherit;background:#fff;border-radius:14px;padding:8px;display:flex;flex-direction:column;align-items:center;gap:3px;box-shadow:0 4px 0 #ead3aa,inset 0 0 0 2.5px var(--c);text-align:center}
+.skc canvas{width:100%;max-width:150px;height:44px;border-radius:10px;background:#2a1a12}
+.skc h3{margin:0;font:15px/1.1 'Lilita One',sans-serif}
+.skc p{margin:0;font-size:11.5px;font-weight:800;color:#6a4a30}
+.skc.lock canvas{opacity:.3}.skc.lock h3,.skc.lock p{color:#b8a080}
+.skc.sel{box-shadow:0 4px 0 #ead3aa,inset 0 0 0 2.5px var(--c),0 0 0 4px #ffcf3a}
+.skc .eqb{position:absolute;top:4px;right:4px;background:#ffcf3a;font:10.5px/1 'Lilita One',sans-serif;padding:3px 6px;border-radius:999px}
+.lo{width:min(100%,820px);display:flex;flex-direction:column;gap:8px;text-align:left}
+.lo2{display:flex;gap:12px}
+.blist{display:flex;flex-direction:column;gap:8px;width:40%;flex:none;padding:3px}
+.bl{border:0;cursor:pointer;font:inherit;color:inherit;text-align:left;background:#fff;border-radius:14px;padding:7px 12px;box-shadow:0 4px 0 var(--c),0 0 0 2.5px var(--c);display:flex;flex-direction:column;gap:3px}
+.bl.sel{box-shadow:0 4px 0 var(--c),0 0 0 2.5px var(--c),0 0 0 6px #ffcf3a}
+.bl h3{margin:0;font:18px/1 'Lilita One',sans-serif;display:flex;justify-content:space-between;align-items:center;gap:6px}
+.bl h3 small{display:flex;align-items:center;gap:3px;font:12px/1 'Lilita One',sans-serif;color:#fff;background:#4fb52f;padding:4px 7px;border-radius:8px}.bl h3 small svg{width:12px;height:12px}
+.bl .abl{display:flex;align-items:center;gap:5px;font-size:12px;font-weight:900;color:var(--c)}.bl .abl svg{width:16px;height:16px}
+.bl.locked h3>span{opacity:.6}
+.lor{flex:1;min-width:0;display:flex;flex-direction:column;gap:7px}
+.bdesc{background:#fff;border-radius:14px;padding:7px 12px;box-shadow:0 3px 0 #ead3aa;font-size:12.5px;font-weight:800;color:#6a4a30;line-height:1.35}
+.bdesc b{color:var(--c)}
+.lh{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font:16px/1 'Lilita One',sans-serif}.lh span{font:11.5px/1.2 Nunito,sans-serif;font-weight:900;color:#7a5a3f;text-align:right}
+.bslots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+.cs{border:0;cursor:pointer;font:inherit;color:inherit;background:#fff;border-radius:12px;padding:5px 4px;min-height:74px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;box-shadow:0 3px 0 #ead3aa,inset 0 0 0 2.5px var(--c,#e2d0b0);text-align:center}
+.cs canvas{width:34px;height:34px}
+.cs b{font:13px/1.05 'Lilita One',sans-serif}
+.cs span{font-size:10.5px;font-weight:800;color:#6a4a30;line-height:1.15}
+.cs.em{background:#fffaf0;box-shadow:inset 0 0 0 2px #d8c4a0;color:#a08060}.cs.em b{font-size:22px}
+.cs.lk{background:#e9dcc4;cursor:default;color:#9a8060;box-shadow:none}.cs.lk span{color:#9a8060}
+.skrow{border:0;cursor:pointer;font:inherit;color:inherit;display:flex;align-items:center;gap:8px;background:#fff;border-radius:12px;padding:5px 10px 5px 5px;box-shadow:0 3px 0 #ead3aa;text-align:left}
+.skrow canvas{width:84px;height:30px;border-radius:8px;background:#2a1a12;flex:none}
+.skrow span{flex:1;font-size:12px;font-weight:800;color:#6a4a30;line-height:1.2}.skrow span b{font:14px/1 'Lilita One',sans-serif;color:var(--ink)}
+.skrow i{font-style:normal;font:14px/1 'Lilita One',sans-serif;color:var(--red)}
+.cpg{display:grid;grid-template-columns:repeat(auto-fill,minmax(128px,1fr));gap:7px;margin-top:8px}
+.cpg .cs{min-height:0;padding:7px 5px}.cpg .cs.in{box-shadow:inset 0 0 0 2.5px var(--c),0 0 0 3px #ffcf3a}
+.cpg .cs i{font-style:normal;font:10.5px/1 'Lilita One',sans-serif;background:#ffcf3a;padding:3px 6px;border-radius:999px}
+@media (max-height:430px){.dmh canvas{width:64px;height:64px}.dmh h2{font-size:22px}.dmh p{font-size:12px;margin-top:1px}.vt canvas{width:38px;height:38px}.dmp h4{margin:7px 0 5px}.dmp{padding:10px 14px 12px}.lo h2{font-size:22px}.lo{gap:6px}.bl{padding:5px 10px}.bl .abl{font-size:11px}.cs{min-height:66px}.panel.lo{padding:10px 14px 14px}}
 .dc{position:relative;cursor:pointer;font:inherit;color:inherit;border:0}
 .dc.lock{cursor:default}
 .dc.eq{box-shadow:0 4px 0 #ead3aa,inset 0 0 0 3px var(--c),0 0 0 3px #ffcf3a}
@@ -261,11 +332,20 @@ h2{font:26px/1.05 'Lilita One',sans-serif;margin:0}
   </section>
 
   <section class="layer center dim" id="blades" hidden>
-    <div class="panel" style="width:min(100%,820px)">
-      <div class="hrow"><div><h2>Choose your blade</h2><p class="sub">Each blade starts with its own ability.</p></div><span class="chip" id="bseeds"></span></div>
-      <div class="perks" id="blist" style="margin-bottom:10px"></div>
-      <div class="hrow"><button class="btn alt sm" id="bback">Back</button><div style="display:flex;align-items:center;gap:8px;flex:1;justify-content:center;min-width:0"><p class="sub" id="bcharms" style="margin:0"></p><button class="btn alt sm" id="bdex" style="padding:8px 12px;font-size:15px;flex:none">Charms</button></div><button class="btn sm" id="bgo">Start run</button></div>
+    <div class="panel lo">
+      <div class="hrow"><h2>Loadout</h2><span class="chip" id="bseeds"></span></div>
+      <div class="lo2">
+        <div class="blist" id="blist"></div>
+        <div class="lor">
+          <div class="bdesc" id="bdesc"></div>
+          <div class="lh"><b>Charms</b><span id="bcn"></span></div>
+          <div class="bslots" id="bslots"></div>
+          <button class="skrow" id="bskin"></button>
+        </div>
+      </div>
+      <div class="hrow"><button class="btn alt sm" id="bback">Back</button><button class="btn sm" id="bgo">Start run</button></div>
     </div>
+    <div class="dmod" id="cpick" hidden><div class="dmp"><button class="ib x" id="cpx" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button><h2 id="cpt">Charm slot</h2><p class="sub">Equipped fruit give their Fruitdex bonus during the run.</p><div class="cpg" id="cpg"></div></div></div>
   </section>
 
   <section class="layer center dim" id="map" hidden>
@@ -313,9 +393,10 @@ h2{font:26px/1.05 'Lilita One',sans-serif;margin:0}
   <section class="layer" id="dexs" hidden>
     <div class="sheet pe">
       <header><button class="ib" id="dback" aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><h2>Fruitdex</h2><span class="pill" id="dcount"></span></header>
-      <div class="cbar" id="cbar"></div>
+      <div class="cbar" id="cbar"><div class="tabs" id="dtabs"><button data-t="fruit">Fruit</button><button data-t="skins">Blade skins</button></div><span class="tip" id="dtip"></span></div>
       <div class="list dex" id="dlist"></div>
     </div>
+    <div class="dmod" id="dmod" hidden><div class="dmp" id="dmp"></div></div>
   </section>
 
   <section class="layer center dim" id="paused" hidden>
@@ -418,6 +499,101 @@ const VAR={
  mystic:{n:'Mystic',c:'#b06aff',p:'This fruit\u2019s own bonus is 50% stronger',w:3,f:s=>{}},
 };
 const VK=Object.keys(VAR),LV=[1,3,6];
+// ---- Blade skins (purely cosmetic) ----
+const SKP={blush:['heart','hearts'],sun:['dot','shock'],pebble:['square','shock'],dew:['bubble','bubbles'],frost:['flake','freeze'],prickle:['spark','stars'],tiger:['dot','burn'],honey:['drop','gold'],copper:['spark','gold'],star:['star','stars'],moon:['star','void'],heart:['heart','hearts'],zap:['spark','zap'],clover:['leaf','bloom'],ember:['ember','burn'],jade:['leaf','bloom'],storm:['spark','zap'],prism:['star','prism'],crown:['star','gold'],phoenix:['ember','burn'],solar:['dot','shock'],void:['star','void'],eden:['leaf','bloom']};
+const CUTN={hearts:'Heart burst',shock:'Shockwave',bubbles:'Bubble pop',freeze:'Flash freeze',stars:'Star burst',burn:'Scorch',gold:'Gold rush',zap:'Chain lightning',void:'Implosion',bloom:'Bloom',prism:'Rainbow split'};
+const SHN={heart:'Hearts',dot:'Glow motes',square:'Pebbles',bubble:'Bubbles',flake:'Snowflakes',spark:'Sparks',drop:'Honey drops',star:'Stars',leaf:'Leaves',ember:'Embers'};
+const FIN={holo:['Rainbow shimmer','star'],iron:['Steel edge','spark'],frozen:['Frost glow','flake'],molten:['Lava core','smoke'],shadow:['Dark aura','dot'],mystic:['Arcane glow','star']};
+const LOCK='<svg viewBox="0 0 24 24" width="11" height="11" style="vertical-align:-1px"><path d="M7 11V8a5 5 0 0 1 10 0v3" fill="none" stroke="currentColor" stroke-width="3"/><rect x="4" y="11" width="16" height="11" rx="3" fill="currentColor"/></svg>';
+let SKN=null,skAcc=0,finAcc=0,zapLast=null;
+function lum(h){const[r,g,b]=hex(h);return(.3*r+.59*g+.11*b)/255}
+function mkSkin(id,lv,fin){const d=DM[id];if(!d)return null;const[sh,cut]=SKP[id];return{id,lv,fin,col:lum(d.col)<.4?mix(d.col,'#ffffff',.3):d.col,dark:d.dark,lite:mix(d.col,'#ffffff',.6),sh,cut}}
+function curSkin(){const s=S.skin;if(!s||!s.id||!S.dex[s.id])return null;return mkSkin(s.id,dexLv(s.id),s.fin&&(S.dv[s.id]||{})[s.fin]?s.fin:null)}
+function trailPasses(sk,dc){
+ if(!sk)return[[3,dc,.3],[1.7,dc,.7],[1,'#ffffff',1]];
+ let P=[[3,sk.col,.32],[1.7,sk.lite,.75],[1,'#ffffff',1]];
+ if(sk.fin==='holo')P[1]=[1.8,'holo',.85];
+ else if(sk.fin==='iron')P=[[3,sk.col,.3],[1.9,'#56606e',.9],[1.3,'#c8d2de',1],[.6,'#ffffff',1]];
+ else if(sk.fin==='frozen'){P.unshift([4.2,'#aee8ff',.22]);P[2]=[1.7,'#d8f6ff',.8]}
+ else if(sk.fin==='molten')P=[[3.2,sk.col,.3],[2,'#ff6a1a',.8],[1,'#ffe6a0',1]];
+ else if(sk.fin==='shadow')P.unshift([4.8,'#12061e',.5]);
+ else if(sk.fin==='mystic')P.unshift([4.4,'#b06aff',.28]);
+ return P}
+function drawTrail(c,pts,tn,life,bw,sk,dc){
+ if(pts.length<2)return;c.lineCap='round';c.lineJoin='round';
+ for(const[pw,pc,pa]of trailPasses(sk,dc)){if(pc!=='holo')c.strokeStyle=pc;
+  for(let i=1;i<pts.length;i++){const a=pts[i-1],b=pts[i],f=clamp(1-(tn-b.t)/life,0,1)*(i/pts.length);if(f<=0)continue;
+   if(pc==='holo')c.strokeStyle=`hsl(${(tn*.25+i*14)%360},100%,68%)`;
+   c.globalAlpha=pa*Math.min(1,f*1.6);c.lineWidth=bw*f*pw;c.beginPath();c.moveTo(a.x,a.y);c.lineTo(b.x,b.y);c.stroke()}}
+ c.globalAlpha=1}
+// particle with a shape: sh, gravity g, drag dr, spin vr
+function skP(sh,x,y,col,sc=1){const p={x:x+rnd(-4,4),y:y+rnd(-4,4),vx:rnd(-40,40),vy:rnd(-40,40),r:rnd(2.5,4.5)*sc,c:col,t:0,life:rnd(.45,.8),sh,rot:rnd(0,TAU),vr:rnd(-4,4),g:0,dr:.97};
+ switch(sh){
+  case'ember':case'dot':p.g=-150;p.vy-=30;break;
+  case'heart':p.g=-90;p.r*=1.3;p.vr=0;p.rot=0;break;
+  case'bubble':p.g=-110;p.r*=1.25;break;
+  case'flake':p.g=90;p.r*=1.4;break;
+  case'leaf':p.g=110;p.r*=1.5;p.vr*=1.5;break;
+  case'drop':p.g=650;p.vx*=.4;p.vy=rnd(0,60);p.dr=1;break;
+  case'square':p.g=520;p.vy=rnd(-80,20);p.dr=1;break;
+  case'spark':{const a=rnd(0,TAU),v=rnd(160,320);p.vx=Math.cos(a)*v;p.vy=Math.sin(a)*v;p.g=260;p.life=rnd(.2,.38);p.dr=.92;break}
+  case'star':p.g=-20;p.r*=1.5;break;
+  case'smoke':p.g=-70;p.r=rnd(4,7)*sc;p.life=rnd(.5,.8);break;
+ }
+ return p}
+function stepP(p,dt){p.vy+=(p.g??900)*dt;if(p.dr){const k=Math.pow(p.dr,dt*60);p.vx*=k;p.vy*=k}if(p.vr)p.rot+=p.vr*dt}
+function drawP(c,p){const q=p.t/p.life,sm=p.sh==='smoke',r=p.r*(sm?1+q*1.5:1-q*.3);
+ c.globalAlpha=Math.max(0,(sm?.4:1)*(1-q*q));c.fillStyle=p.c;c.strokeStyle=p.c;
+ if(p.sh==='spark'){c.lineCap='round';c.lineWidth=Math.max(1,r*.6);c.beginPath();c.moveTo(p.x,p.y);c.lineTo(p.x-p.vx*.035,p.y-p.vy*.035);c.stroke();return}
+ c.save();c.translate(p.x,p.y);c.rotate(p.rot||0);c.beginPath();
+ switch(p.sh){
+  case'heart':c.moveTo(0,r*.9);c.bezierCurveTo(-r*1.5,-r*.1,-r*.6,-r*1.25,0,-r*.45);c.bezierCurveTo(r*.6,-r*1.25,r*1.5,-r*.1,0,r*.9);c.fill();break;
+  case'star':c.restore();c.save();c.translate(p.x,p.y);c.rotate(p.rot||0);starPath(c,r,5,.45);c.fill();break;
+  case'flake':c.lineWidth=Math.max(1,r*.3);c.lineCap='round';for(let i=0;i<3;i++){const a=i*Math.PI/3;c.moveTo(-Math.cos(a)*r,-Math.sin(a)*r);c.lineTo(Math.cos(a)*r,Math.sin(a)*r)}c.stroke();break;
+  case'leaf':c.ellipse(0,0,r,r*.48,0,0,TAU);c.fill();break;
+  case'drop':c.arc(0,r*.25,r*.7,-.25,Math.PI+.25);c.lineTo(0,-r*1.05);c.closePath();c.fill();break;
+  case'square':c.rect(-r*.65,-r*.65,r*1.3,r*1.3);c.fill();break;
+  case'bubble':c.lineWidth=Math.max(1,r*.22);c.arc(0,0,r,0,TAU);c.stroke();c.beginPath();c.arc(-r*.35,-r*.35,r*.22,0,TAU);c.fill();break;
+  case'ember':{const a0=c.globalAlpha;c.globalAlpha=a0*.3;c.arc(0,0,r*2,0,TAU);c.fill();c.globalAlpha=a0;c.beginPath();c.arc(0,0,r*.8,0,TAU);c.fill();break}
+  default:c.arc(0,0,r,0,TAU);c.fill();
+ }
+ c.restore()}
+// trail particles (Lv 2) and finish particles, emitted as the blade moves; P is a screen-space list
+function trailEmit(P,sk,x,y,d){
+ if(!sk||P.length>260)return;
+ if(sk.lv>=2){skAcc+=d;while(skAcc>15){skAcc-=15;P.push(skP(sk.sh,x,y,Math.random()<.5?sk.col:sk.lite))}}
+ if(sk.fin){finAcc+=d;while(finAcc>34){finAcc-=34;const[,sh]=FIN[sk.fin];
+  const col=sk.fin==='holo'?`hsl(${rnd(0,360)},100%,70%)`:{iron:'#e8eef6',frozen:'#e8f8ff',molten:'#5a4a44',shadow:'#2a1440',mystic:'#c48aff'}[sk.fin];
+  const p=skP(sh,x,y,col,.9);if(sk.fin==='shadow')p.g=-40;P.push(p)}}
+}
+function burstP(P,sh,x,y,col,n,v0,v1,sc){for(let i=0;i<n;i++){const p=skP(sh,x,y,typeof col==='function'?col(i):col,sc);const a=rnd(0,TAU),v=rnd(v0,v1);p.vx=Math.cos(a)*v;p.vy=Math.sin(a)*v;if(sh==='spark')p.life=rnd(.25,.45);p.k=5;P.push(p)}}
+function bolt(x0,y0,x1,y1,j){const pts=[{x:x0,y:y0}],n=6,dx=x1-x0,dy=y1-y0,L=Math.hypot(dx,dy)||1,nx=-dy/L,ny=dx/L;for(let i=1;i<n;i++){const o=rnd(-1,1)*(j||L*.12);pts.push({x:x0+dx*i/n+nx*o,y:y0+dy*i/n+ny*o})}pts.push({x:x1,y:y1});return pts}
+// Lv 3 cut effect; P = particle list (k:5), F = ring/zap list. World space in game.
+function skinCut(sk,x,y,a,r,P,F){const s=r/R,c1=sk.col,c2=sk.lite;
+ switch(sk.cut){
+  case'hearts':burstP(P,'heart',x,y,i=>i%2?c1:'#ff9ac8',7,120,260,1.6*s);break;
+  case'shock':F.push({x,y,ring:1,w:5,t:0,d:.35,r:r*.6,max:r*3.2,c:c2});F.push({x,y,ring:1,w:4,t:0,d:.5,r:r*.3,max:r*4.5,c:c1});burstP(P,'dot',x,y,c2,8,200,380,1.1*s);break;
+  case'bubbles':burstP(P,'bubble',x,y,i=>i%2?c2:'#ffffff',9,60,200,1.8*s);break;
+  case'freeze':burstP(P,'flake',x,y,i=>i%2?'#e8f8ff':c2,8,120,280,1.6*s);F.push({x,y,ring:1,w:5,t:0,d:.3,r:r*.8,max:r*1.6,c:'#d8f4ff'});break;
+  case'stars':burstP(P,'star',x,y,i=>i%3?c2:'#fff6b0',8,160,340,1.5*s);break;
+  case'burn':burstP(P,'ember',x,y,i=>i%2?'#ffcf3a':'#ff5a1a',12,80,260,1.3*s);F.push({x,y,ring:1,w:5,t:0,d:.25,r:r*.5,max:r*1.4,c:'#ff8a2a'});break;
+  case'gold':burstP(P,'star',x,y,i=>i%2?'#ffd84a':'#fff4b0',9,180,360,1.3*s);burstP(P,'dot',x,y,'#ffcf3a',6,100,240,1.2*s);break;
+  case'zap':{burstP(P,'spark',x,y,i=>i%2?c2:'#ffffff',10,250,480,1.2*s);const cx=Math.cos(a)*r*1.6,cy=Math.sin(a)*r*1.6;F.push({zap:1,pts:bolt(x-cx,y-cy,x+cx,y+cy),t:0,d:.22,c:c2});break}
+  case'void':{F.push({x,y,ring:1,inv:1,w:6,t:0,d:.32,r:r*.15,max:r*2.4,c:'#b06aff'});for(let i=0;i<12;i++){const an=rnd(0,TAU),d=r*rnd(1.8,2.6),p=skP('star',x+Math.cos(an)*d,y+Math.sin(an)*d,i%2?c2:'#e0c8ff',1.1*s);p.vx=-Math.cos(an)*d/.3;p.vy=-Math.sin(an)*d/.3;p.g=0;p.dr=1;p.life=.3;p.k=5;P.push(p)}P.push({x,y,vx:0,vy:0,r:r*.9,c:'#1a0830',life:.3,t:0,k:3});break}
+  case'bloom':burstP(P,'leaf',x,y,i=>i%2?c1:'#8ae05a',8,120,260,1.5*s);burstP(P,'leaf',x,y,'#ffb0d8',5,80,200,1.2*s);F.push({x,y,ring:1,w:4,t:0,d:.35,r:r*.5,max:r*2.2,c:'#8ae05a'});break;
+  case'prism':burstP(P,'spark',x,y,i=>`hsl(${i*30},100%,65%)`,12,280,520,1.6*s);break;
+ }}
+function drawFx(c,s){const q=s.t/s.d;
+ if(s.zap){c.lineCap='round';c.lineJoin='round';for(const[w,col]of[[6,s.c],[2,'#ffffff']]){c.globalAlpha=1-q;c.strokeStyle=col;c.lineWidth=w*(1-q*.6);c.beginPath();for(const p of s.pts)c.lineTo(p.x,p.y);c.stroke()}}
+ else if(s.ring){c.strokeStyle=s.c||'#fff0c8';c.globalAlpha=1-q;c.lineWidth=(s.w||10)*(1-q)+1;c.beginPath();c.arc(s.x,s.y,Math.max(1,s.inv?s.r+s.max*(1-q):s.r+q*(s.max||W*.4)),0,TAU);c.stroke()}
+ else{const cx=Math.cos(s.a)*s.len/2,cy=Math.sin(s.a)*s.len/2;c.strokeStyle=`rgba(255,255,255,${1-q})`;c.lineWidth=7*(1-q)+.5;c.lineCap='round';c.beginPath();c.moveTo(s.x-cx,s.y-cy);c.lineTo(s.x+cx,s.y+cy);c.stroke()}
+ c.globalAlpha=1}
+// static trail swatch for cards
+function skinSwatch(cv,sk,dc){const c=cv.getContext('2d'),w=cv.width,h=cv.height;c.clearRect(0,0,w,h);const pts=[];
+ for(let i=0;i<=24;i++){const u=i/24;pts.push({x:w*(.08+.84*u),y:h*(.5+.28*Math.sin(u*Math.PI*1.6+.6)),t:1000})}
+ drawTrail(c,pts,1000,1e9,h*.13,sk,dc);
+ if(sk&&sk.lv>=2){let n=0;for(const u of[.3,.5,.7,.85]){const i=Math.round(u*24),p=skP(sk.sh,pts[i].x+rnd(-6,6),pts[i].y+rnd(-h*.3,h*.3),n++%2?sk.col:sk.lite,h/44);p.t=0;if(p.sh==='spark'){p.vx=rnd(-1,1)*200;p.vy=rnd(-1,1)*200}drawP(c,p)}}
+ c.globalAlpha=1}
 const dexN=id=>S.dex[id]||0,dexLv=id=>dexN(id)>=LV[2]?3:dexN(id)>=LV[1]?2:dexN(id)?1:0;
 const dexK=id=>[0,1,1.5,2][dexLv(id)]*((S.dv[id]||{}).mystic?1.5:1);
 const slots=()=>1+ML('charm');
@@ -724,7 +900,7 @@ function resize(){
 /* ================= stats & run ================= */
 function calc(){
  const s={maxHp:3+ML('heart'),spoilCap:5+ML('spoil'),blade:1+ML('blade')*.1,parryWin:1+ML('parry')*.1,perfectWin:1,juice:1+ML('juice')*.1,crit:0,blast:1,bossDmg:1,luck:1,armor:0,abRate:1,surge:0,overdrive:0,seedMul:1,compost:0,thornProof:0,chain:0,mend:0,wind:0,defuse:0,startJ:ML('start')*25};
- bladeOf().f(s);
+ bladeOf().f(s);SKN=curSkin();
  const eq=(S.charms||[]).slice(0,slots()).filter(id=>DM[id]&&S.dex[id]);
  for(const id of eq){DM[id].f(s,dexK(id));for(const v in S.dv[id]||{})VAR[v].f(s)}
  if(run&&run.found)for(const id in run.found)if(!eq.includes(id))DM[id].f(s,1);
@@ -1155,7 +1331,10 @@ function sliceFx(e,a,push){
  sfx('squish',rnd(.85,1.15)*(R/r));buzz(8);
 }
 function kill(e,a,src,push){
- if(e.dead)return;e.dead=true;sliceFx(e,a,push);
+ if(e.dead)return;e.dead=true;const h0=halves.length;sliceFx(e,a,push);
+ if(src==='blade'&&SKN&&SKN.lv>=3&&!(run&&run.bladeDebuff>0)){skinCut(SKN,e.x,e.y,a,e.r,parts,fxs);
+  if(SKN.cut==='zap'){if(zapLast&&clock-zapLast.t<.5&&Math.hypot(zapLast.x-e.x,zapLast.y-e.y)<W*.6)fxs.push({zap:1,pts:bolt(zapLast.x,zapLast.y,e.x,e.y),t:0,d:.28,c:SKN.lite});zapLast={x:e.x,y:e.y,t:clock}}
+  if(SKN.cut==='freeze'||SKN.cut==='burn')for(const h of halves.slice(h0))h.fx=SKN.cut}
  if(!playing())return;
  if(e.kind==='dex')return;
  if(e.kind==='fly'){text(e.x,e.y-12,'Swat!','#d6f06a',18,.5);return}
@@ -1346,7 +1525,7 @@ function collectWin(){
  let autoEq=false;if(first&&S.charms.length<slots()&&!S.charms.includes(id)){S.charms.push(id);autoEq=true}
  save();run.found[id]=1;run.stats.collected.push(id);recalc();
  const lv1=dexLv(id),nm=(c.v?VAR[c.v].n+' ':'')+c.d.n;
- const sub=first?c.d.p(1)+(autoEq?' · equipped as a charm':' · active this run'):newV?`New variant: ${VAR[c.v].p}`:lv1>lv0?`Level up! Lv ${lv1}: ${c.d.p(dexK(id))}`:lv1<3?`Duplicate · ${dexN(id)}/${LV[lv1]} to Lv ${lv1+1}`:'Duplicate · max level';
+ const sub=first?c.d.p(1)+(autoEq?' · equipped as a charm':' · active this run')+' · new blade skin':newV?`New variant: ${VAR[c.v].p} · new skin finish`:lv1>lv0?`Level up! Lv ${lv1}: ${c.d.p(dexK(id))} · skin upgraded`:lv1<3?`Duplicate · ${dexN(id)}/${LV[lv1]} to Lv ${lv1+1}`:'Duplicate · max level';
  sfx('collect');flash=.6;shake=12;buzz([30,30,60]);
  burst(c.e.x,c.e.y,c.d.col,50,600,7);burst(c.e.x,c.e.y,'#ffffff',30,500,4,2);
  fxs.push({x:c.e.x,y:c.e.y,ring:1,t:0,d:.6,r:c.e.r,max:W*.5,c:RAR[c.d.r].c});
@@ -1369,7 +1548,8 @@ const up=e=>{if(e.isPrimary){down=false;lastPt=null}};
 cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
 function segHit(a,b,x,y,r){const dx=b.x-a.x,dy=b.y-a.y,L2=dx*dx+dy*dy||1;let u=((x-a.x)*dx+(y-a.y)*dy)/L2;u=clamp(u,0,1);const qx=a.x+dx*u-x,qy=a.y+dy*u-y;return qx*qx+qy*qy<r*r}
 function move(p){
- const t=performance.now();trail.push({x:p.x,y:p.y,t});
+ const t=performance.now(),pl=trail[trail.length-1];trail.push({x:p.x,y:p.y,t});
+ if(pl&&SKN&&!(run&&run.bladeDebuff>0)&&!pp)trailEmit(fxp,SKN,p.x,p.y,Math.hypot(p.x-pl.x,p.y-pl.y));
  if(!lastPt){lastPt=p;return}
  const a=toW(lastPt),b=toW(p),dx=b.x-a.x,dy=b.y-a.y,d=Math.hypot(dx,dy);
  if(d>1.2){
@@ -1443,21 +1623,46 @@ function endRun(won){
 }
 function pause(){if(mode!=='play'&&mode!=='collect')return;prevMode=mode;mode='pause';down=false;layers('paused')}
 function resume(){if(mode!=='pause')return;mode=prevMode;layers(null)}
-let bladeSel='knife',bladeFrom='title';
-function openBlades(){audio();bladeFrom=mode==='over'?'over':'title';mode='blades';bladeSel=S.blade;renderBlades();layers('blades');sfx('click')}
+let bladeSel='knife',bladeFrom='title',cpSlot=0;
+function openBlades(){audio();bladeFrom=mode==='over'?'over':'title';mode='blades';bladeSel=S.blade;$('cpick').hidden=true;renderBlades();layers('blades');sfx('click')}
+const eqCharms=()=>S.charms.slice(0,slots()).filter(id=>DM[id]&&S.dex[id]);
 function renderBlades(){
  $('bseeds').innerHTML=SEED+fmt(S.seeds);
  $('blist').innerHTML=Object.entries(BLADES).map(([id,b])=>{const own=S.blades[id],ab=ABIL[b.ab];
-  return`<button class="perk${id===bladeSel?' sel':''}${own?'':' locked'}" data-id="${id}" style="--c:${b.c}"><span class="rb">${own?'Blade':'Locked \u00b7 '+b.cost+' seeds'}</span><h3>${b.n}</h3><p>${b.d}</p><span class="abl" style="--c:${ab.c}">${ab.ic}${ab.n}</span></button>`}).join('');
- const b=BLADES[bladeSel],own=S.blades[bladeSel];
- const eq=S.charms.slice(0,slots()).filter(id=>DM[id]);$('bcharms').textContent=eq.length?eq.map(id=>DM[id].n+' Lv '+dexLv(id)).join(', '):`No charms equipped (${slots()} slot${slots()>1?'s':''})`;
+  return`<button class="bl${id===bladeSel?' sel':''}${own?'':' locked'}" data-id="${id}" style="--c:${b.c}"><h3><span>${b.n}</span>${own?'':`<small>${SEED}${b.cost}</small>`}</h3><span class="abl" style="--c:${ab.c}">${ab.ic}${ab.n}</span></button>`}).join('');
+ const b=BLADES[bladeSel],own=S.blades[bladeSel],ab=ABIL[b.ab];
+ $('bdesc').style.setProperty('--c',ab.c);$('bdesc').innerHTML=`${b.d} <b>${ab.n}:</b> ${ab.sd}`;
+ const n=slots(),eq=eqCharms();S.charms=eq;
+ $('bcn').textContent=n<3?`${n} of 3 slots · more in Stand upgrades (Charm pouch)`:'Tap a slot to change it';
+ let h='';for(let i=0;i<3;i++){const id=eq[i];
+  if(i>=n)h+=`<button class="cs lk" disabled><span>${LOCK} Locked slot</span><span>Buy Charm pouch</span></button>`;
+  else if(id)h+=`<button class="cs" data-i="${i}" style="--c:${RAR[DM[id].r].c}"><canvas data-c="${id}" width="68" height="68"></canvas><b>${DM[id].n}</b><span>${DM[id].p(dexK(id))}</span></button>`;
+  else h+=`<button class="cs em" data-i="${i}"><b>+</b><span>${Object.keys(S.dex).length?'Add a charm':'Collect fruit to use as charms'}</span></button>`}
+ $('bslots').innerHTML=h;for(const c of $('bslots').querySelectorAll('canvas'))dexCanvas(c,DM[c.dataset.c],26,false);
+ const sk=SKN;$('bskin').innerHTML=`<canvas width="168" height="60"></canvas><span><b>Blade skin</b><br>${sk?DM[sk.id].n+' · Lv '+sk.lv+(sk.fin?' · '+VAR[sk.fin].n:''):'Default'}</span><i>Change</i>`;
+ skinSwatch($("bskin").querySelector("canvas"),sk,BLADES[bladeSel].col);
  $('bgo').innerHTML=own?'Start run':`Unlock for ${SEED}${b.cost}`;$('bgo').disabled=!own&&S.seeds<b.cost;
 }
-$('blist').addEventListener('click',e=>{const b=e.target.closest('.perk');if(!b)return;bladeSel=b.dataset.id;sfx('click');renderBlades()});
+$('blist').addEventListener('click',e=>{const b=e.target.closest('.bl');if(!b)return;bladeSel=b.dataset.id;sfx('click');renderBlades()});
+$('bslots').addEventListener('click',e=>{const b=e.target.closest('.cs[data-i]');if(!b)return;cpSlot=+b.dataset.i;openCharmPick()});
+function openCharmPick(){
+ const eq=eqCharms(),cur=eq[cpSlot],own=DEX.filter(d=>S.dex[d.id]).sort((a,b)=>b.r-a.r||dexLv(b.id)-dexLv(a.id));
+ $('cpt').textContent='Charm slot '+(cpSlot+1);
+ $('cpg').innerHTML=(cur?`<button class="cs em" data-id=""><b>&times;</b><span>Empty this slot</span></button>`:'')+(own.length?own.map(d=>{const j=eq.indexOf(d.id);
+  return`<button class="cs${j>=0?' in':''}" data-id="${d.id}" style="--c:${RAR[d.r].c}">${j>=0?`<i>Slot ${j+1}</i>`:''}<canvas data-c="${d.id}" width="68" height="68"></canvas><b>${d.n} · Lv ${dexLv(d.id)}</b><span>${d.p(dexK(d.id))}</span></button>`}).join(''):'<p class="sub">You have no fruit yet. Rare fruit appear during runs: slice them fast to collect them.</p>');
+ for(const c of $('cpg').querySelectorAll('canvas'))dexCanvas(c,DM[c.dataset.c],26,false);
+ $('cpick').hidden=false;sfx('click')}
+function setCharm(i,id){const a=eqCharms(),j=id?a.indexOf(id):-1;
+ if(!id){if(i<a.length)a.splice(i,1)}
+ else if(j!==i){if(j>=0){if(i<a.length)a[j]=a[i];else a.splice(j,1)}if(i<a.length)a[i]=id;else a.push(id)}
+ S.charms=a;save();st=calc()}
+$('cpg').addEventListener('click',e=>{const b=e.target.closest('.cs[data-id]');if(!b)return;setCharm(cpSlot,b.dataset.id||null);sfx(b.dataset.id?'pick':'click');$('cpick').hidden=true;renderBlades()});
+$('cpx').onclick=()=>{sfx('click');$('cpick').hidden=true};
+$('cpick').addEventListener('click',e=>{if(e.target===$('cpick'))$('cpick').hidden=true});
+$('bskin').onclick=()=>openDex('skins');
 $('bgo').onclick=()=>{const b=BLADES[bladeSel];
  if(!S.blades[bladeSel]){if(S.seeds<b.cost)return;S.seeds-=b.cost;S.blades[bladeSel]=1;save();sfx('buy');buzz(15);const r=$('bgo').getBoundingClientRect();burstUI(r.left-SR.left+r.width/2,r.top-SR.top);renderBlades();refresh();return}
  S.blade=bladeSel;save();newRun()};
-$('bdex').onclick=openDex;
 $('bback').onclick=()=>{sfx('click');if(bladeFrom==='over'){mode='over';layers('over')}else toTitle()};
 $('go').onclick=openBlades;$('again').onclick=openBlades;
 $('pause').onclick=pause;$('resume').onclick=resume;
@@ -1476,36 +1681,101 @@ $('mlist').addEventListener('click',e=>{
  const r=b.getBoundingClientRect();burstUI(r.left-SR.left+r.width/2,r.top-SR.top+r.height/2);renderMeta();refresh();
  const card=$('mlist').querySelector(`.up[data-id="${m.id}"]`);card&&card.classList.add('pop');bump($('spill'));
 });
-let dexFrom='title';
-function openDex(){$('cbar').classList.remove('hid');$('dlist').scrollTop=0;dexY=0;dexFrom=mode==='over'?'over':mode==='blades'?'blades':'title';mode='dex';layers('dexs');renderDex();sfx('click')}
+let dexFrom='title',dexTab='fruit',skinSel=null,pvLv=1,pvFin=null,pv=null;
+function openDex(tab){$('cbar').classList.remove('hid');$('dmod').hidden=true;dexTab=typeof tab==='string'?tab:'fruit';dexFrom=mode==='over'?'over':mode==='blades'?'blades':'title';mode='dex';layers('dexs');
+ skinSel=S.skin.id&&S.dex[S.skin.id]?S.skin.id:null;pvSel(skinSel);renderDex();sfx('click')}
 $('todex').onclick=openDex;$('todex2').onclick=openDex;
-$('dback').onclick=()=>{sfx('click');if(dexFrom==='over'){mode='over';layers('over');refresh()}else if(dexFrom==='blades'){mode='blades';renderBlades();layers('blades')}else toTitle()};
+$('dback').onclick=()=>{sfx('click');if(!$('dmod').hidden){$('dmod').hidden=true;return}pv=null;if(dexFrom==='over'){mode='over';layers('over');refresh()}else if(dexFrom==='blades'){mode='blades';renderBlades();layers('blades')}else toTitle()};
 $('tomenu').onclick=()=>{sfx('click');toTitle()};
+$('dtabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.dataset.t===dexTab)return;dexTab=b.dataset.t;sfx('click');renderDex()});
 const bestVar=id=>{const dv=S.dv[id]||{};for(let i=VK.length-1;i>=0;i--)if(dv[VK[i]])return VK[i];return null};
-function dexCanvas(cv,d,sz,lock){const x=cv.getContext('2d');x.clearRect(0,0,cv.width,cv.height);x.save();x.translate(cv.width/2,cv.height/2);
- if(lock){x.globalAlpha=.45;drawDex(x,{...d,col:'#4a3a30',dark:'#1a0e08',deco:['star','heart','crown'].includes(d.deco)?d.deco:'none'},sz)}else{drawDex(x,d,sz);const v=bestVar(d.id);if(v)drawVar(x,v,sz)}x.restore()}
+const varN=id=>VK.filter(v=>(S.dv[id]||{})[v]).length;
+function dexCanvas(cv,d,sz,lock,v){const x=cv.getContext('2d');x.clearRect(0,0,cv.width,cv.height);x.save();x.translate(cv.width/2,cv.height/2);
+ if(lock){x.globalAlpha=.45;drawDex(x,{...d,col:'#4a3a30',dark:'#1a0e08',deco:['star','heart','crown'].includes(d.deco)?d.deco:'none'},sz)}else{drawDex(x,d,sz);const vv=v===undefined?bestVar(d.id):v;if(vv)drawVar(x,vv,sz)}x.restore()}
 function renderDex(){
- const n=slots(),eq=S.charms.slice(0,n);
+ $('dlist').scrollTop=0;dexY=0;$('cbar').classList.remove('hid');
+ for(const b of $('dtabs').children)b.classList.toggle('on',b.dataset.t===dexTab);
+ if(dexTab==='skins')return renderSkins();
+ pv=null;const eq=eqCharms();
  $('dcount').textContent=Object.keys(S.dex).length+' / '+DEX.length;
- let cb='<b>Charms</b>';
- for(let i=0;i<3;i++){const id=eq[i];
-  if(i>=n)cb+=`<span class="sl lk" title="Buy Charm pouch in Stand upgrades">Locked slot</span>`;
-  else if(id&&DM[id])cb+=`<span class="sl" style="--c:${RAR[DM[id].r].c}"><canvas data-c="${id}" width="64" height="64"></canvas>${DM[id].n}</span>`;
-  else cb+=`<span class="sl em">Empty \u00b7 tap a fruit below</span>`}
- cb+=`<span class="tip">Tap a fruit to equip it. Duplicates level it up (Lv 2 at ${LV[1]}, Lv 3 at ${LV[2]}); variants add their bonus to it.</span>`;
- $('cbar').innerHTML=cb;
+ $('dtip').textContent='Tap a fruit to see its variants and skin. Equip charms on the Loadout screen before a run.';
  $('dlist').innerHTML=DEX.map(d=>{const c=dexN(d.id),rr=RAR[d.r],lv=dexLv(d.id),on=eq.includes(d.id),dv=S.dv[d.id]||{};
   if(!c)return`<div class="dc lock" style="--c:${rr.c}"><canvas data-id="${d.id}" width="152" height="152"></canvas><span class="rr">${rr.n}</span><h3>???</h3><p>Slice it ${d.cuts} times to collect</p></div>`;
-  return`<button class="dc${on?' eq':''}" data-id="${d.id}" style="--c:${rr.c}" aria-pressed="${on}">${on?'<span class="eqb">Charm</span>':''}<canvas data-id="${d.id}" width="152" height="152"></canvas><span class="rr">${rr.n}</span><h3>${d.n}</h3><p>${d.p(dexK(d.id))}</p><span class="lvl">Lv ${lv}${lv<3?` \u00b7 ${c}/${LV[lv]} copies`:' \u00b7 max'}</span>${d.r<5?`<span class="vd">${VK.map(v=>`<i class="${dv[v]?'on':''}" style="--v:${VAR[v].c}" title="${VAR[v].n}: ${VAR[v].p}"></i>`).join('')}</span>`:'<span class="lvl">No variants</span>'}</button>`}).join('')
-  +`<div class="dc info" style="--c:#c49a64"><h3>Variants</h3>${VK.map(v=>`<p style="--v:${VAR[v].c}"><i></i><b>${VAR[v].n}</b>&nbsp;${VAR[v].p}</p>`).join('')}<p>Mythic fruit have no variants.</p></div>`;
+  return`<button class="dc${on?' eq':''}" data-id="${d.id}" style="--c:${rr.c}">${on?'<span class="eqb">Charm</span>':''}<canvas data-id="${d.id}" width="152" height="152"></canvas><span class="rr">${rr.n}</span><h3>${d.n}</h3><p>${d.p(dexK(d.id))}</p><span class="lvl">Lv ${lv}${lv<3?` \u00b7 ${c}/${LV[lv]} copies`:' \u00b7 max'}</span>${d.r<5?`<span class="vrow"><span class="vd">${VK.map(v=>`<i class="${dv[v]?'on':''}" style="--v:${VAR[v].c}"></i>`).join('')}</span><b>${varN(d.id)}/6</b></span>`:'<span class="lvl">No variants</span>'}</button>`}).join('')
+  +`<div class="dc info" style="--c:#c49a64"><h3>Variants</h3>${VK.map(v=>`<p style="--v:${VAR[v].c}"><i></i><b>${VAR[v].n}</b>&nbsp;${VAR[v].p}</p>`).join('')}<p>Variants are rare. Each one also unlocks a finish for that fruit's blade skin. Mythic fruit have no variants.</p></div>`;
  for(const c of $('dlist').querySelectorAll('canvas'))dexCanvas(c,DM[c.dataset.id],46,!S.dex[c.dataset.id]);
- for(const c of $('cbar').querySelectorAll('canvas'))dexCanvas(c,DM[c.dataset.c],20,false);
 }
 let dexY=0;
 $('dlist').addEventListener('scroll',()=>{const y=$('dlist').scrollTop,cb=$('cbar');if(y<20)cb.classList.remove('hid');else if(y>dexY+6)cb.classList.add('hid');else if(y<dexY-6)cb.classList.remove('hid');if(Math.abs(y-dexY)>6||y<20)dexY=y},{passive:true});
-$('dlist').addEventListener('click',e=>{const b=e.target.closest('button.dc');if(!b)return;const id=b.dataset.id;if(!S.dex[id])return;
- S.charms=S.charms.slice(0,slots());const i=S.charms.indexOf(id);if(i>=0)S.charms.splice(i,1);else{if(S.charms.length>=slots())S.charms.shift();S.charms.push(id)}
- save();st=calc();sfx(i>=0?'click':'pick');renderDex()});
+$('dlist').addEventListener('click',e=>{
+ const d=e.target.closest('button.dc');if(d){if(S.dex[d.dataset.id])openDetail(d.dataset.id);return}
+ const k=e.target.closest('.skc');if(k){const id=k.dataset.id||null;if(id!==skinSel){pvSel(id);sfx('click');renderSkins(true);$('cbar').classList.remove('hid');$('dlist').scrollTo({top:0,behavior:'smooth'})}return}
+ const c=e.target.closest('.chips button');if(c){if(c.dataset.lv)pvLv=+c.dataset.lv;else pvFin=c.dataset.f||null;sfx('click');renderSkins(true);return}
+ if(e.target.closest('#skeq')){S.skin={id:skinSel,fin:skinSel?pvFin:null};save();st=calc();sfx('pick');buzz(10);renderSkins(true)}
+});
+// ---- fruit detail window ----
+function openDetail(id){const d=DM[id],rr=RAR[d.r],lv=dexLv(id),c=dexN(id),dv=S.dv[id]||{},sk=mkSkin(id,lv,null),eqd=S.skin.id===id;
+ const nx=lv<3?`<p>Lv ${lv+1} at ${LV[lv]} copies: ${d.p(lv+1)}</p>`:'';
+ const sl=(ok,t)=>`<span class="${ok?'':'no'}">${ok?'\u2713':LOCK} ${t}</span>`;
+ $('dmp').innerHTML=`<button class="ib x" id="dmx" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+ <div class="dmh" style="--c:${rr.c}"><canvas id="dmc" width="184" height="184"></canvas><div><span class="rr">${rr.n}</span><h2>${d.n}</h2><p>Lv ${lv} \u00b7 ${c} cop${c>1?'ies':'y'} collected${lv<3?` \u00b7 ${LV[lv]-c} more to Lv ${lv+1}`:' \u00b7 max level'}</p><p>Charm bonus: <b>${d.p(dexK(id))}</b></p>${nx}</div></div>
+ <h4>Variants${d.r<5?` \u00b7 ${varN(id)} / 6 found`:''}</h4>
+ ${d.r<5?`<div class="vg">${VK.map(v=>`<div class="vt${dv[v]?'':' no'}" style="--v:${VAR[v].c}"><canvas data-v="${v}" width="100" height="100"></canvas><b>${VAR[v].n}</b><span>${dv[v]?VAR[v].p:'Not found yet'}</span></div>`).join('')}</div>`:'<p class="sub">Mythic fruit have no variants.</p>'}
+ <h4>Blade skin</h4>
+ <div class="dsk"><canvas id="dms" width="220" height="80"></canvas><p>${sl(1,'Lv 1: trail colors')}<br>${sl(lv>=2,'Lv 2: '+SHN[sk.sh].toLowerCase()+' in the trail')}<br>${sl(lv>=3,'Lv 3: '+CUTN[sk.cut].toLowerCase()+' on every cut')}</p><button class="btn${eqd?' alt':''}" id="dmeq">${eqd?'Equipped':'Equip skin'}</button></div>
+ <p class="sub" style="margin-top:8px">Equip charms on the Loadout screen before a run.</p>`;
+ dexCanvas($('dmc'),d,70,false);
+ for(const cv of $('dmp').querySelectorAll('canvas[data-v]'))dexCanvas(cv,d,36,!dv[cv.dataset.v],cv.dataset.v);
+ skinSwatch($('dms'),sk,'#fff');
+ $('dmx').onclick=()=>{sfx('click');$('dmod').hidden=true};
+ $('dmeq').onclick=()=>{if(S.skin.id!==id){S.skin={id,fin:bestVar(id)};save();st=calc();sfx('pick');buzz(10)}$('dmod').hidden=true;dexTab='skins';pvSel(id);renderDex()};
+ $('dmod').hidden=false;$('dmp').scrollTop=0;sfx('click')}
+$('dmod').addEventListener('click',e=>{if(e.target===$('dmod')){sfx('click');$('dmod').hidden=true}});
+// ---- skins tab ----
+function pvSel(id){skinSel=id;const own=id&&S.dex[id];pvLv=own?dexLv(id):3;pvFin=id&&S.skin.id===id?S.skin.fin:id?bestVar(id):null}
+function renderSkins(keep){
+ const y=$('dlist').scrollTop;const n=Object.keys(S.dex).length;
+ $('dcount').textContent=n+' / '+DEX.length+' skins';
+ $('dtip').textContent='Each fruit you collect unlocks its blade skin. Copies level it up; variants add finishes. Purely cosmetic.';
+ const id=skinSel,d=id&&DM[id],own=!id||S.dex[id],lv=id?dexLv(id):0,rc=d?RAR[d.r].c:'#c49a64',dv=(id&&S.dv[id])||{};
+ const eqd=(S.skin.id||null)===id&&(!id||(S.skin.fin||null)===(pvFin||null));
+ let info;
+ if(!id)info=`<h3>Default</h3><p class="sub">Your blade's own color.</p>`;
+ else{const lvs=[[1,'Trail'],[2,SHN[SKP[id][0]]],[3,CUTN[SKP[id][1]]]];
+  info=`<h3>${own?d.n:'???'}</h3><p class="sub">${own?`Lv ${lv} \u00b7 previewing Lv ${pvLv}`:`Collect this ${RAR[d.r].n.toLowerCase()} fruit to unlock. Preview:`}</p>
+  <div class="chips">${lvs.map(([l,t])=>`<button data-lv="${l}" class="${l===pvLv?'on':''}${!own||l>lv?' lk':''}">${!own||l>lv?LOCK+' ':''}Lv ${l} \u00b7 ${t}</button>`).join('')}</div>
+  ${own&&d.r<5?`<div class="chips"><button data-f="" class="${pvFin?'':'on'}">No finish</button>${VK.filter(v=>dv[v]).map(v=>`<button data-f="${v}" class="${pvFin===v?'on':''}" style="${pvFin===v?'background:'+VAR[v].c:''}">${VAR[v].n}</button>`).join('')}</div>${VK.some(v=>dv[v])?'':'<p class="sub">Find variants of this fruit to unlock finishes.</p>'}`:''}`}
+ info+=own?`<button class="btn${eqd?' alt':''}" id="skeq"${eqd?' disabled':''}>${eqd?'Equipped':'Equip'}</button>`:'';
+ const cards=[`<button class="skc${!id?' sel':''}" data-id="" style="--c:#c49a64">${!S.skin.id?'<span class="eqb">On</span>':''}<canvas data-s="" width="300" height="88"></canvas><h3>Default</h3><p>Blade color</p></button>`]
+  .concat(DEX.map(x=>{const o=S.dex[x.id],l=o?dexLv(x.id):0;return`<button class="skc${o?'':' lock'}${id===x.id?' sel':''}" data-id="${x.id}" style="--c:${RAR[x.r].c}">${S.skin.id===x.id?'<span class="eqb">On</span>':''}<canvas data-s="${x.id}" width="300" height="88"></canvas><h3>${o?x.n:'???'}</h3><p>${o?`Lv ${l}${x.r<5?` \u00b7 ${varN(x.id)} finish${varN(x.id)===1?'':'es'}`:''}`:'Collect to unlock'}</p></button>`}));
+ $('dlist').innerHTML=`<div class="skp" style="--c:${rc}"><canvas id="pvc"></canvas><div class="si">${info}</div></div>`+cards.join('');
+ for(const c of $('dlist').querySelectorAll('canvas[data-s]')){const sid=c.dataset.s;skinSwatch(c,sid&&S.dex[sid]?mkSkin(sid,dexLv(sid),sid===S.skin.id?S.skin.fin:null):null,sid&&!S.dex[sid]?'#6a5a4a':bladeOf().col)}
+ if(keep)$('dlist').scrollTop=y;
+ pvStart($('pvc'),id?mkSkin(id,pvLv,pvFin&&dv[pvFin]?pvFin:null):null);
+}
+// live preview: a blade swipes a figure-8 through a fruit
+function pvStart(cv,sk){const w=cv.clientWidth||300,h=cv.clientHeight||150;cv.width=Math.round(w*DPR);cv.height=Math.round(h*DPR);
+ pv={cv,c:cv.getContext('2d'),sk,w,h,pts:[],P:[],F:[],T:0,last:performance.now(),cut:0,hide:0,sa:0,fa:0};
+ if(!pvRun){pvRun=true;requestAnimationFrame(pvLoop)}}
+let pvRun=false;
+function pvLoop(tn){const v=pv;if(!v||mode!=='dex'||dexTab!=='skins'||!v.cv.isConnected){pv=null;pvRun=false;return}
+ const dt=Math.min(.05,(tn-v.last)/1000);v.last=tn;const{c,w,h,sk}=v,dc=bladeOf().col;
+ v.T+=dt*2.4;const x=w/2+w*.36*Math.sin(v.T),y=h/2+h*.3*Math.sin(2*v.T),pl=v.pts[v.pts.length-1];
+ v.pts.push({x,y,t:tn});while(v.pts.length&&tn-v.pts[0].t>260)v.pts.shift();
+ if(pl&&sk){const sa=skAcc,fa=finAcc;skAcc=v.sa;finAcc=v.fa;trailEmit(v.P,sk,x,y,Math.hypot(x-pl.x,y-pl.y));v.sa=skAcc;v.fa=finAcc;skAcc=sa;finAcc=fa}
+ const k=Math.floor(v.T/Math.PI);if(k!==v.cut){v.cut=k;if(v.hide<=0){const fr=Math.min(h*.15,24),a=Math.atan2(2*Math.cos(2*v.T)*h*.3,Math.cos(v.T)*w*.36);v.hide=.8;
+  const jc=sk?DM[sk.id].col:'#ff8a3a';for(let i=0;i<10;i++){const p=skP('dot',w/2,h/2,jc,.8);const an=rnd(0,TAU),sp=rnd(60,200);p.vx=Math.cos(an)*sp;p.vy=Math.sin(an)*sp;p.g=500;p.k=5;v.P.push(p)}
+  v.F.push({x:w/2,y:h/2,a,len:fr*3,t:0,d:.16});if(sk&&sk.lv>=3)skinCut(sk,w/2,h/2,a,fr*1.6,v.P,v.F)}}
+ v.hide-=dt;
+ for(const p of v.P){p.t+=dt;stepP(p,dt);p.x+=p.vx*dt;p.y+=p.vy*dt}v.P=v.P.filter(p=>p.t<p.life);
+ for(const s of v.F)s.t+=dt;v.F=v.F.filter(s=>s.t<s.d);
+ c.setTransform(DPR,0,0,DPR,0,0);c.clearRect(0,0,w,h);
+ c.strokeStyle='#ffffff10';c.lineWidth=1;for(let gx=14;gx<w;gx+=28){c.beginPath();c.moveTo(gx,0);c.lineTo(gx,h);c.stroke()}
+ if(v.hide<=0){const fd=sk?DM[sk.id]:DM.sun,fr=Math.min(h*.15,24);c.save();c.translate(w/2,h/2);c.globalAlpha=Math.min(1,-v.hide*4);drawDex(c,fd,fr);c.restore();c.globalAlpha=1}
+ for(const p of v.P)p.k===3?0:drawP(c,p);c.globalAlpha=1;
+ for(const s of v.F)drawFx(c,s);
+ drawTrail(c,v.pts,tn,260,9,sk,dc);
+ requestAnimationFrame(pvLoop)}
 function sndIcon(){
  $('snd').innerHTML=`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/>${S.sound?'<path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/>':'<path d="M16 9l6 6M22 9l-6 6"/>'}</svg>`;
  $('snd').setAttribute('aria-label',S.sound?'Sound on':'Sound off');
@@ -1549,9 +1819,9 @@ function update(dt,rdt){
  ents=ents.filter(e=>!e.dead||(col&&col.e===e));
  for(const p of projs){p.t+=dt;if(boss){const q=Math.min(1,p.t/p.d),e=q*q;p.x=p.sx+(boss.x-p.sx)*e;p.y=p.sy+(boss.y-p.sy)*e-Math.sin(q*Math.PI)*H*.12;parts.push({x:p.x,y:p.y,vx:0,vy:0,r:6,c:'#ff4a2b',life:.25,t:0,k:3});if(q>=1){p.done=1;hitBoss(p.dmg,p.stun);burst(p.x,p.y,'#ffcf3a',20,500,4,1)}}else p.done=1}
  projs=projs.filter(p=>!p.done);
- for(const h of halves){h.vy+=G*dt;h.x+=h.vx*dt;h.y+=h.vy*dt;h.rot+=h.vr*dt}halves=halves.filter(h=>h.y<H+R*3);
+ for(const h of halves){h.vy+=G*dt;h.x+=h.vx*dt;h.y+=h.vy*dt;h.rot+=h.vr*dt;if(h.fx==='burn'&&Math.random()<dt*22){const p=skP('ember',h.x,h.y,Math.random()<.5?'#ffcf3a':'#ff5a1a',1);p.k=5;parts.push(p)}}halves=halves.filter(h=>h.y<H+R*3);
  const pd=mode==='collect'?rdt:dt;
- for(const p of parts){p.t+=pd;if(p.k===4){p.vx*=.96;p.vy*=.96;p.r+=pd*14}else if(p.k!==3){p.vy+=G*.6*pd;p.vx*=.99}p.x+=p.vx*pd;p.y+=p.vy*pd}
+ for(const p of parts){p.t+=pd;if(p.k===4){p.vx*=.96;p.vy*=.96;p.r+=pd*14}else if(p.k===5)stepP(p,pd);else if(p.k!==3){p.vy+=G*.6*pd;p.vx*=.99}p.x+=p.vx*pd;p.y+=p.vy*pd}
  parts=parts.filter(p=>p.t<p.life);if(parts.length>700)parts.splice(0,parts.length-700);
  for(const s of stains)s.t+=rdt;stains=stains.filter(s=>s.t<s.life);
  for(const t of texts){t.t+=rdt;t.y+=t.vy*rdt}texts=texts.filter(t=>t.t<t.life);
@@ -1566,7 +1836,7 @@ function update(dt,rdt){
  const hw=W/(2*cam.z),hh=H/(2*cam.z);cam.x=clamp(cam.x,hw,W-hw);cam.y=clamp(cam.y,hh,H-hh);
  for(const d of drops){d.t+=rdt;if(d.t>=d.d&&!d.done){d.done=true;pending=Math.max(0,pending-d.v);bump($(d.seed?'rpill':'jpill'));if(tn-plipT>45){plipT=tn;sfx('plip')}}}
  drops=drops.filter(d=>!d.done);if(!drops.length)pending=0;
- for(const p of fxp){p.t+=rdt;p.vy+=900*rdt;p.x+=p.vx*rdt;p.y+=p.vy*rdt}fxp=fxp.filter(p=>p.t<p.life);
+ for(const p of fxp){p.t+=rdt;stepP(p,rdt);p.x+=p.vx*rdt;p.y+=p.vy*rdt}fxp=fxp.filter(p=>p.t<p.life);
  if(!run&&!$('abil').hidden)$('abil').hidden=true;
  if(run){const j=Math.floor(run.juice-pending);if(j!==shownJ){shownJ=j;$('jv').textContent=fmt(Math.max(0,j))}
   if(hudDirty){hudDirty=false;drawHud(-1)}
@@ -1656,7 +1926,7 @@ function drawWorld(c,tn,silCol){
  const S2=s=>silCol?sil(s,silCol):s;
  if(!silCol){for(const s of stains){c.globalAlpha=.5*(1-(s.t/s.life)**2);c.fillStyle=s.c;for(const[dx,dy,r]of s.b){c.beginPath();c.arc(s.x+dx,s.y+dy,r,0,TAU);c.fill()}}c.globalAlpha=1}
  if(boss){if(silCol){c.save();c.translate(boss.x,boss.y);blit(c,sil(bossSpr(boss),silCol));c.restore()}else{drawBoss(c,boss,tn);const f=(1-boss.up)*.72;if(f>.01){const gr=c.createLinearGradient(0,H*.5,0,H);gr.addColorStop(0,'rgba(14,6,0,0)');gr.addColorStop(.45,`rgba(14,6,0,${f*.7})`);gr.addColorStop(1,`rgba(14,6,0,${f})`);c.fillStyle=gr;c.fillRect(0,H*.5,W,H*.5)}}}
- for(const h of halves){c.save();c.translate(h.x,h.y);c.rotate(h.rot);blit(c,S2(h.img));c.restore()}
+ for(const h of halves){c.save();c.translate(h.x,h.y);c.rotate(h.rot);blit(c,S2(h.img));if(h.fx&&!silCol){c.globalAlpha=h.fx==='freeze'?.5:.32;blit(c,sil(S2(h.img),h.fx==='freeze'?'#c8f0ff':'#2a1208'));c.globalAlpha=1}c.restore()}
  for(const e of ents){
   if(e.dead&&!(col&&col.e===e&&col.state==='lost'))continue;
   if(e.kind==='bomb'&&!silCol){drawBomb(c,e,tn);continue}
@@ -1703,6 +1973,7 @@ function render(){
   drawWorld(g,tn);
   for(const p of parts){
    const q=p.t/p.life;g.globalAlpha=Math.max(0,1-q*q);g.fillStyle=p.c;
+   if(p.k===5){drawP(g,p);continue}
    if(p.k===1){g.strokeStyle=p.c;g.lineWidth=p.r;g.lineCap='round';g.beginPath();g.moveTo(p.x,p.y);g.lineTo(p.x-p.vx*.03,p.y-p.vy*.03);g.stroke()}
    else if(p.k===2){g.save();g.translate(p.x,p.y);starPath(g,p.r*(1-q*.5),4,.3);g.fill();g.restore()}
    else if(p.k===3){g.globalAlpha=.55*(1-q);g.beginPath();g.arc(p.x,p.y,p.r*(.6+q*1.1),0,TAU);g.fill()}
@@ -1710,9 +1981,7 @@ function render(){
    else{g.beginPath();g.arc(p.x,p.y,p.r*(1-q*.4),0,TAU);g.fill()}
   }
   g.globalAlpha=1;
-  for(const s of fxs){const q=s.t/s.d;
-   if(s.ring){g.strokeStyle=s.c||'#fff0c8';g.globalAlpha=1-q;g.lineWidth=10*(1-q)+1;g.beginPath();g.arc(s.x,s.y,s.r+q*(s.max||W*.4),0,TAU);g.stroke();g.globalAlpha=1}
-   else{const c=Math.cos(s.a)*s.len/2,d=Math.sin(s.a)*s.len/2;g.strokeStyle=`rgba(255,255,255,${1-q})`;g.lineWidth=7*(1-q)+.5;g.lineCap='round';g.beginPath();g.moveTo(s.x-c,s.y-d);g.lineTo(s.x+c,s.y+d);g.stroke()}}
+  for(const s of fxs)drawFx(g,s);
   g.textAlign='center';g.textBaseline='middle';g.lineJoin='round';
   for(const t of texts){const p=Math.min(1,t.t/.16),sc=t.t<.16?.3+.85*easeBack(p):1,al=t.t>t.life-.3?(t.life-t.t)/.3:1;
    g.save();g.globalAlpha=Math.max(0,al);g.translate(t.x,t.y);g.scale(sc/z,sc/z);g.font=`${t.size}px "Lilita One",sans-serif`;g.lineWidth=t.size*.22;g.strokeStyle='#1a0a04';g.strokeText(t.s,0,0);g.fillStyle=t.c;g.fillText(t.s,0,0);g.restore()}
@@ -1731,11 +2000,8 @@ function render(){
   }
  }
  if(trail.length>1&&!pp){
-  const life=110+(st.blade-1)*120,bw=6+(st.blade-1)*8,col2=run&&run.bladeDebuff>0?'#9ab030':mode==='collect'?'#fff0a0':bladeOf().col;
-  g.lineCap='round';g.lineJoin='round';
-  for(const[pw,pc,pa]of[[3,col2,.3],[1.7,col2,.7],[1,'#ffffff',1]]){g.strokeStyle=pc;
-   for(let i=1;i<trail.length;i++){const a=trail[i-1],b=trail[i],f=clamp(1-(tn-b.t)/life,0,1)*(i/trail.length);if(f<=0)continue;g.globalAlpha=pa*Math.min(1,f*1.6);g.lineWidth=bw*f*pw;g.beginPath();g.moveTo(a.x,a.y);g.lineTo(b.x,b.y);g.stroke()}}
-  g.globalAlpha=1;
+  const life=110+(st.blade-1)*120,bw=6+(st.blade-1)*8,deb=run&&run.bladeDebuff>0;
+  drawTrail(g,trail,tn,life,bw,deb?null:SKN,deb?'#9ab030':mode==='collect'?'#fff0a0':bladeOf().col);
  }
  g.textAlign='center';g.textBaseline='middle';g.lineJoin='round';
  for(const b of banners){const p=Math.min(1,b.t/.2),sc=b.t<.2?.3+.75*easeBack(p):1,al=b.t>b.life-.3?(b.life-b.t)/.3:1,sz=Math.min(60,W*.065);
@@ -1751,7 +2017,7 @@ function render(){
   if(d.seed){fx.fillStyle='#c98a4a';fx.strokeStyle='#1a0a04';fx.lineWidth=1.5;fx.beginPath();fx.ellipse(x,y,s*.8,s*1.15,0,0,TAU);fx.fill();fx.stroke();fx.fillStyle='#9ad83a';fx.beginPath();fx.arc(x,y-s*1.1,s*.45,0,TAU);fx.fill();continue}
   fx.fillStyle=d.c;fx.strokeStyle='#1a0a04';fx.lineWidth=1.5;fx.beginPath();fx.moveTo(x,y-s*1.6);fx.quadraticCurveTo(x+s*1.1,y-s*.2,x+s,y+s*.3);fx.arc(x,y+s*.3,s,0,Math.PI);fx.quadraticCurveTo(x-s*1.1,y-s*.2,x,y-s*1.6);fx.fill();fx.stroke()}
  for(const s of shards){fx.save();fx.globalAlpha=Math.max(0,1-(s.t/s.life)**2);fx.translate(s.x,s.y);fx.rotate(s.rot);const sc=1-s.t/s.life*.3;fx.scale(sc,sc);fx.drawImage(s.cv,s.ox,s.oy,s.bw,s.bh);fx.restore()}
- for(const p of fxp){fx.globalAlpha=1-(p.t/p.life)**2;fx.fillStyle=p.c;fx.beginPath();fx.arc(p.x,p.y,p.r,0,TAU);fx.fill()}
+ for(const p of fxp){if(p.sh){drawP(fx,p);continue}fx.globalAlpha=1-(p.t/p.life)**2;fx.fillStyle=p.c;fx.beginPath();fx.arc(p.x,p.y,p.r,0,TAU);fx.fill()}
  fx.globalAlpha=1;
 }
 
@@ -1767,11 +2033,11 @@ function frame(t){
  render();
  requestAnimationFrame(frame);
 }
-if(window.__JR_DEBUG)window.__jr={get S(){return S},get run(){return run},get ents(){return ents},get boss(){return boss},get mode(){return mode},get col(){return col},get stg(){return stg},mk,launch,lob,toS,startStage,goNode,openMap,openBank,openMystery,openRest,addSeeds,nodeDone,genMap,useAb,setAb,openBlades,startCollect,threatNow,budget,BOSSES,collectCut,DM,openDex,get frostT(){return frostT},get magT(){return magT}};
+if(window.__JR_DEBUG)window.__jr={get S(){return S},get run(){return run},get ents(){return ents},get boss(){return boss},get mode(){return mode},get col(){return col},get stg(){return stg},mk,launch,lob,toS,startStage,goNode,openMap,openBank,openMystery,openRest,addSeeds,nodeDone,genMap,useAb,setAb,openBlades,startCollect,threatNow,budget,BOSSES,collectCut,DM,openDex,get frostT(){return frostT},get magT(){return magT},get SKN(){return SKN},get parts(){return parts},get fxs(){return fxs},get fxp(){return fxp},get halves(){return halves},calc,kill,openDetail,setCharm,save};
 
 function start(d){
  try{const ls=JSON.parse(localStorage.getItem(KEY)||'null');const src=(d&&d.S)||ls;if(src){if(!src.pv){src.best=Math.round((src.best||0)*8/6);src.pv=2}Object.assign(S,src);S.bossWins=S.bossWins||{};for(const[a,id]of[['0','king'],['1','baron'],['2','monarch']])if(S.bossWins[a]){S.bossWins[id]=1;delete S.bossWins[a]}}}catch(e){}
- for(const k of['meta','dex','hints','blades','dv'])if(!S[k]||typeof S[k]!=='object')S[k]={};
+ for(const k of['meta','dex','hints','blades','dv','skin'])if(!S[k]||typeof S[k]!=='object')S[k]={};
  for(const k in S.dex)if(typeof S.dex[k]!=='number')S.dex[k]=1;
  if(!Array.isArray(S.charms))S.charms=DEX.filter(d=>S.dex[d.id]).sort((a,b)=>b.r-a.r).slice(0,slots()).map(d=>d.id);S.blades.knife=1;if(!BLADES[S.blade])S.blade='knife';
  st=calc();resize();sndIcon();toTitle();
