@@ -61,6 +61,14 @@ button{font-family:inherit}
 #bossbar b{font:16px/1 'Lilita One',sans-serif;color:#d6f06a;text-shadow:0 2px 0 #000,0 0 10px #6b8a1a;white-space:nowrap}
 #bossbar i{display:block;width:min(38vw,340px);height:12px;border-radius:6px;background:#0009;border:2px solid #000;overflow:hidden}
 #bossbar s{display:block;height:100%;width:100%;background:linear-gradient(#b8e04a,#6e9a1a);transition:width .25s}
+#tipo{position:absolute;inset:0;z-index:30;pointer-events:auto;touch-action:none}
+#tipo .spot{position:absolute;border-radius:50%;box-shadow:0 0 0 200vmax #07050fb8;pointer-events:none}
+#tipo .spot.on{outline:3px solid #ffcf3a;outline-offset:2px;animation:spot 1.1s ease-in-out infinite}
+@keyframes spot{50%{outline-offset:7px}}
+#tipo .tcard{position:absolute;width:min(86%,400px);background:var(--cream);color:var(--ink);border-radius:16px;padding:11px 15px 10px;box-shadow:0 5px 0 #c49a64,0 14px 30px #000a;text-align:left;animation:up .25s cubic-bezier(.2,1.3,.4,1)}
+#tipo .tcard b{font:19px/1.1 'Lilita One',sans-serif;display:block}
+#tipo .tcard p{margin:4px 0 6px;font-size:14px;font-weight:800;color:#5a3a20;line-height:1.35}
+#tipo .tok{font-size:11.5px;font-weight:900;color:#a08060}
 #hint{position:absolute;z-index:5;left:50%;bottom:calc(env(safe-area-inset-bottom) + 14px);transform:translateX(-50%);background:#160b1ee8;color:var(--cream);padding:9px 16px;border-radius:14px;font-weight:800;width:max-content;max-width:min(92%,560px);text-align:center;pointer-events:none;animation:hin .3s ease-out;box-shadow:0 0 0 2px #ffcf3a66}
 @keyframes hin{from{opacity:0;transform:translate(-50%,10px)}}
 
@@ -263,7 +271,19 @@ h2{font:26px/1.05 'Lilita One',sans-serif;margin:0}
 .skrow span{flex:1;font-size:12px;font-weight:800;color:#6a4a30;line-height:1.2}.skrow span b{font:14px/1 'Lilita One',sans-serif;color:var(--ink)}
 .skrow i{font-style:normal;font:14px/1 'Lilita One',sans-serif;color:var(--red)}
 .lrow{display:flex;gap:7px}.lrow .skrow{flex:1;min-width:0;gap:7px;padding:4px 8px 4px 4px}.lrow .skrow canvas{width:56px;height:28px}.lrow .skrow span{font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.lrow .skrow span b{font-size:13.5px}.lrow .skrow i{font-size:22px;line-height:1}
-#title .rowb{gap:10px}@media (max-width:760px){#title .btn{min-width:0;font-size:19px;padding:13px 16px}}
+#title .rowb{gap:10px}
+.lnk{pointer-events:auto;border:0;cursor:pointer;background:#160b1ec0;color:var(--cream);font:15px/1 'Lilita One',sans-serif;padding:8px 14px;border-radius:999px;margin-top:12px}
+.lnk b{display:inline-grid;place-items:center;width:18px;height:18px;border-radius:50%;background:#ffcf3a;color:var(--ink);font-size:13px;margin-right:4px}
+.how{position:relative;width:min(100%,560px);display:flex;flex-direction:column;align-items:center;gap:6px}
+.how .x{position:absolute;top:10px;right:10px;width:36px;height:36px}.how .x svg{width:17px;height:17px}
+#howc{width:100%;height:96px;border-radius:14px;background:#3a2418}
+.howi{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}.howi:empty{display:none}
+.howi span{display:flex;flex-direction:column;align-items:center;gap:3px;background:#fff;border-radius:12px;padding:7px 10px;box-shadow:0 3px 0 #ead3aa;color:var(--c);min-width:84px}
+.howi svg{width:30px;height:30px}.howi b{font:13px/1 'Lilita One',sans-serif;color:var(--ink)}
+.howd{margin:0;font-size:14px;font-weight:800;color:#5a3a20;line-height:1.4;min-height:58px}
+.how .hrow{width:100%}.dots{display:flex;gap:6px}.dots i{width:8px;height:8px;border-radius:50%;background:#d8c4a0}.dots i.on{background:var(--red);transform:scale(1.3)}
+.how .lnk{margin-top:2px;background:transparent;color:#7a5a3f;font-size:13px;text-decoration:underline;padding:4px}
+@media (max-height:430px){#howc{height:72px}.how h2{font-size:22px}.howd{font-size:13px;min-height:0}.how{gap:4px}.howi span{padding:5px 8px}.howi svg{width:24px;height:24px}}@media (max-width:760px){#title .btn{min-width:0;font-size:19px;padding:13px 16px}}
 #brot canvas{display:none}#brot .rk{flex:none;width:30px;height:30px;border-radius:8px;display:grid;place-items:center;background:#5a3a2a;color:#fff;font:15px/1 'Lilita One',sans-serif}
 #brot .rk.on{background:linear-gradient(135deg,#9ad83a,#4a6a1a)}
 .rpl{display:flex;flex-direction:column;gap:6px;margin-top:8px}
@@ -335,7 +355,7 @@ h2{font:26px/1.05 'Lilita One',sans-serif;margin:0}
     <div class="pill" id="timer">30</div>
     <div id="bossbar" hidden><b id="bname"></b><i><s id="bhp"></s></i></div>
   </div>
-  <div id="hint" hidden></div>
+  <div id="tipo" hidden><div class="spot" id="tspot"></div><div class="tcard" id="tcard"><b id="ttl"></b><p id="ttxt"></p><span class="tok">Tap anywhere to continue</span></div></div>
   <button id="abil" aria-label="Use ability" hidden><svg class="ring" viewBox="0 0 72 72"><circle cx="36" cy="36" r="32"/><circle id="abr" cx="36" cy="36" r="32"/></svg><span id="abi"></span><em id="abk">SPACE</em></button>
 
   <section class="layer center" id="title">
@@ -347,6 +367,7 @@ h2{font:26px/1.05 'Lilita One',sans-serif;margin:0}
       <button class="btn alt" id="todex">Fruitdex</button>
       <button class="btn alt" id="torec">Records</button>
     </div>
+    <button class="lnk" id="tohow"><b>?</b> How to play</button>
     <p class="note" id="bestl"></p>
   </section>
 
@@ -355,6 +376,18 @@ h2{font:26px/1.05 'Lilita One',sans-serif;margin:0}
       <header><button class="ib" id="rback" aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><h2>Records</h2><span class="pill" id="rcount"></span></header>
       <div class="cbar" id="rbar"><div class="tabs" id="rtabs"><button data-t="hist">Run history</button><button data-t="stats">Stats</button></div></div>
       <div class="list" id="rlist"></div>
+    </div>
+  </section>
+
+  <section class="layer center dim" id="howto" hidden>
+    <div class="panel how">
+      <button class="ib x" id="howx" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+      <p class="sub" style="margin:0">How to play</p>
+      <h2 id="howt"></h2>
+      <canvas id="howc"></canvas><div class="howi" id="howi"></div>
+      <p class="howd" id="howd"></p>
+      <div class="hrow"><button class="btn alt sm" id="howp">Back</button><div class="dots" id="howdots"></div><button class="btn sm" id="hown">Next</button></div>
+      <button class="lnk" id="howtips"></button>
     </div>
   </section>
 
@@ -1007,7 +1040,7 @@ function genMap(act){
  return rows;
 }
 function newRun(){
- audio();sfx('go');RUNROT=clamp(S.rotSel|0,0,S.rotMax|0);hurtBy='the Rot';
+ tipQ=[];audio();sfx('go');RUNROT=clamp(S.rotSel|0,0,S.rotMax|0);hurtBy='the Rot';
  run={act:0,row:-1,col:-1,sIdx:0,map:genMap(0),path:[],type:null,hp:0,spoil:0,clean:0,juice:0,perks:{},rerolls:ML('reroll'),windUsed:0,perfects:0,bladeDebuff:0,
   atRisk:0,banked:0,mult:1,tip:0,found:{},bossIds:[0,1,2].map(a=>ri(BOSSES.filter(b=>b.act===a)).id),blade:S.blade,ab:BLADES[S.blade].ab,charge:0,riposte:0,rot:RUNROT,time:0,
   stats:{sliced:0,perfect:0,parries:0,collected:[],juice:0,stages:0,elites:0,bosses:0,hits:0,seeds:0,groves:0}};
@@ -1037,7 +1070,7 @@ function openMap(){
  $('mapw').innerHTML=h;
  $('leg').innerHTML=['fight','elite','grove','mystery','bank','rest','shop'].map(t=>`<span style="--c:${NT[t].c}"><i></i>${NT[t].n}</span>`).join('');
  layers('map');
- hint('map','Your route: tap a glowing stop. Seed banks lock in seeds. Skipping one raises the bank bonus.');
+ hint('map','Your route: tap a glowing stop. Seed banks lock in seeds. Skipping one raises the bank bonus.','.nd.av');
 }
 $('mapw').addEventListener('click',e=>{
  const b=e.target.closest('.nd.av');if(!b||mode!=='map')return;
@@ -1075,8 +1108,36 @@ function drawHud(hitIdx){
  $('spbar').innerHTML=Array.from({length:st.spoilCap},(_,i)=>`<i class="${i<run.spoil?'on':''}"></i>`).join('');
 }
 function bump(el){el.classList.remove('bump');void el.offsetWidth;el.classList.add('bump')}
-let hintT=0;
-function hint(key,txt){if(!txt||S.hints[key])return;S.hints[key]=1;save();const h=$('hint');h.textContent=txt;h.hidden=false;h.style.animation='none';void h.offsetWidth;h.style.animation='';hintT=4.5}
+// ---- Tutorial tips: freeze the game and spotlight what the tip is about ----
+const TIPT={bomb:'Bombs',rot:'Rotten fruit',armor:'Armored husks',thorn:'Thorn fruit',split:'Splitters',cluster:'Cluster bombs',shield:'Shielded bombs',carrier:'Rot carriers',dex:'Rare fruit',spoil:'Spoil meter',ab1:'Your ability',abil:'Ability ready',boss:'Boss fight',knight:'Armored boss',map:'Route map',bank:'Seed bank',grove:'Seed grove'};
+let tipQ=[],tipOn=null,tipAt=0;
+const bossTg=()=>boss&&boss.y<H*1.08?{x:toS(boss.x,boss.y).x,y:H*.84,r:boss.r*.85*cam.z}:null;
+function hint(key,txt,tg){if(!txt||S.hints[key])return;S.hints[key]=1;save();tipQ.push({key,txt,tg,t:0})}
+// Where to spotlight, in screen pixels; null = not ready yet, false = no spotlight
+function tipSpot(tg){
+ if(!tg)return false;
+ if(typeof tg==='function')return tg();
+ if(typeof tg==='string'){const el=$(tg)||document.querySelector(tg);if(!el||el.hidden)return null;const r=el.getBoundingClientRect();if(!r.width)return null;return{x:r.left-SR.left+r.width/2,y:r.top-SR.top+r.height/2,r:Math.max(r.width,r.height)/2+10}}
+ if(tg.kind){if(tg.dead)return false;if(tg.y>H*.74||tg.y<H*.08)return null;const p=toS(tg.x,tg.y);return{x:p.x,y:p.y,r:tg.r*cam.z*(tg.kind==='bomb'?2.1:1.7)}}
+ return false}
+function tipTick(rdt){
+ if(tipOn||!tipQ.length)return;
+ const okMode=mode==='play'||mode==='map'||mode==='event';if(!okMode)return;
+ const q=tipQ[0];q.t+=rdt;let sp=tipSpot(q.tg);
+ if(sp===null){if(q.t<2.5)return;sp=false}
+ tipQ.shift();showTip(q,sp)}
+function showTip(q,sp){
+ tipOn=q;tipAt=performance.now();down=false;lastPt=null;trail=[];
+ const o=$('tipo'),s=$('tspot'),c=$('tcard');$('ttl').textContent=TIPT[q.key]||'Tip';$('ttxt').textContent=q.txt;o.hidden=false;
+ if(sp){s.style.cssText=`left:${sp.x-sp.r}px;top:${sp.y-sp.r}px;width:${sp.r*2}px;height:${sp.r*2}px`;s.className='spot on'}
+ else{s.style.cssText=`left:${W/2}px;top:${H/2}px;width:0;height:0`;s.className='spot'}
+ const cw=c.offsetWidth,ch=c.offsetHeight;let x,y;
+ if(sp){x=clamp(sp.x-cw/2,10,W-cw-10);y=sp.y<H*.5?sp.y+sp.r+12:sp.y-sp.r-12-ch;
+  if(y<8||y+ch>H-8){y=clamp(H/2-ch/2,8,H-ch-8);x=sp.x<W/2?Math.min(W-cw-10,sp.x+sp.r+14):Math.max(10,sp.x-sp.r-14-cw)}}
+ else{x=(W-cw)/2;y=(H-ch)/2}
+ c.style.left=x+'px';c.style.top=y+'px';sfx('ready')}
+function hideTip(){if(!tipOn||performance.now()-tipAt<350)return;tipOn=null;$('tipo').hidden=true;down=false;lastPt=null;trail=[];sfx('click')}
+$('tipo').addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();hideTip()});
 function trackHtml(){
  return `<b>Act ${run.act+1}</b>`+Array.from({length:ROWS+1},(_,i)=>{const p=run.path[i],t=p?p.t:i===ROWS?'boss':null;
   return`<i class="${i<run.row?'done':i===run.row?'cur':''}" ${p?`style="background:${i===run.row?'':NT[t].c};color:${i===run.row?'':'#fff'}"`:''}>${t?NT[t].ic:''}</i>`}).join('<s></s>');
@@ -1160,7 +1221,7 @@ function startStage(type){
  if(run.tip&&(type==='fight'||type==='elite')){run.tip=0;stg.dexAt=rnd(5,12);stg.minR=2}
  ents=[];queue=[];projs=[];boss=null;swipe={n:0,sum:0,t:0,x:0,y:0};lastTick=0;frostT=0;magT=0;
  if(st.overdrive&&run.ab)run.charge=ABIL[run.ab].cost;abShown='';
- if(run.stats.stages===0&&run.ab)hint('ab1',`Slicing fresh fruit charges your ability: ${ABIL[run.ab].n}. Use it with the button in the corner.`);$('timer').classList.remove('low');
+ if(run.stats.stages===0&&run.ab)hint('ab1',`Slicing fresh fruit charges your ability: ${ABIL[run.ab].n}. Use it with the button in the corner.`,'abil');$('timer').classList.remove('low');
  mode='play';layers(null);hud(true);
  const label=NT[type].n;
  $('stg').textContent=`Act ${run.act+1} · ${label}`;$('timer').textContent=stg.dur;
@@ -1178,7 +1239,7 @@ function stageUpdate(dt,rdt){
   const left=stg.dur-stg.t;$('timer').textContent=Math.max(0,Math.ceil(left));
   const s=Math.ceil(left);if(s<=5&&s>0&&s!==lastTick){lastTick=s;sfx('tick');$('timer').classList.add('low')}
   stg.spawnT-=dt;if(stg.spawnT<=0){wave();stg.spawnT=rates().iv*rnd(.85,1.15)}
-  if(stg.dexAt>0&&stg.t>=stg.dexAt){stg.dexAt=-1;{const d=rollDex(stg.minR);launch(mk('dex',{d,v:rollVar(d)}),rnd(W*.3,W*.7))};hint('dex','A rare fruit! Slice it to start a collection challenge.')}
+  if(stg.dexAt>0&&stg.t>=stg.dexAt){stg.dexAt=-1;const d=rollDex(stg.minR),de=launch(mk('dex',{d,v:rollVar(d)}),rnd(W*.3,W*.7));hint('dex','A rare fruit! Slice it to start a collection challenge. Collect it for a charm and a blade skin.',de)}
   if(left<=0){stg.phase='clear';stg.clearT=0;queue=[];$('timer').classList.remove('low')}
   return;
  }
@@ -1211,7 +1272,7 @@ function afterStage(){
 function setAb(id){run.ab=id;run.charge=Math.min(run.charge,ABIL[id].cost);run.riposte=0;abShown=''}
 let cleaving=0;
 function chargeAb(n){if(!run||!run.ab||run.riposte||cleaving)return;const A=ABIL[run.ab],was=run.charge>=A.cost;run.charge=Math.min(A.cost,run.charge+n*st.abRate);
- if(!was&&run.charge>=A.cost){sfx('ready');hint('abil',`${A.n} is ready! Tap the glowing button`+(matchMedia('(pointer:coarse)').matches?'.':' or press Space.'))}}
+ if(!was&&run.charge>=A.cost){sfx('ready');hint('abil',`${A.n} is ready! Tap the glowing button`+(matchMedia('(pointer:coarse)').matches?'.':' or press Space.'),'abil')}}
 // Cleave knocks bombs high into the air with a fresh fuse.
 function bounceBomb(e){const top=H*rnd(.08,.16),h=Math.max(H*.18,e.y-top),vy=-Math.sqrt(2*G*h);
  e.state='fuse';e.t=0;e.wt=0;e.vy=vy;e.vx=clamp(e.vx*.3+rnd(-60,60),-200,200);e.ws=(-vy/G-.12)*(RL(2)?.9:1);e.hcd=.25;
@@ -1536,8 +1597,8 @@ function armorFx(e,a){
 function spawnBoss(){
  const b=bossDef();
  boss={id:b.id,name:b.name,pal:b.pal,iv:b.iv,crown:b.crown,hat:b.hat,atkT:b.atk,armor:b.armor||0,up:0,x:W/2,y:H*1.5,hx:W/2,hy:H*.97,r:H*.24*(b.big||1),hp:Math.round(b.hp*1.3*(RL(4)?1.2:1)),max:Math.round(b.hp*1.3*(RL(4)?1.2:1)),atk:2.2,cnt:0,stun:0,hit:0,dying:0,t:0,throwT:0,fruitT:1,p2:0,hcd:0,poke:-9};
- sfx('roar');shake=12;hint('boss','Parry its bombs back at it. A perfect parry stuns it and it rises up. Then slice it!');
- if(b.armor)hint('knight','The Coconut Knight\u2019s armor blocks most damage. Perfect parries stun it and open it up.');
+ sfx('roar');shake=12;hint('boss','Parry its bombs back at it. A perfect parry stuns it and it rises up. Then slice it!',bossTg);
+ if(b.armor)hint('knight','The Coconut Knight\u2019s armor blocks most damage. Perfect parries stun it and open it up.',bossTg);
 }
 function bossUpdate(dt){
  const b=boss;if(!b)return;b.t+=dt;
@@ -1667,9 +1728,9 @@ function hitEnt(e,a){
 }
 
 /* ================= flow ================= */
-const LAY=['title','blades','map','ev','pick','shop','over','meta','dexs','paused','recs'];
+const LAY=['title','blades','map','ev','pick','shop','over','meta','dexs','paused','recs','howto'];
 function layers(id){for(const l of LAY)$(l).hidden=l!==id}
-function toTitle(){pp=null;shards=[];mode='title';run=null;boss=null;stg=null;ents=[];queue=[];projs=[];col=null;cam.tz=1;cam.tx=W/2;cam.ty=H/2;layers('title');hud(false);st=calc();refresh()}
+function toTitle(){tipQ=[];if(tipOn){tipOn=null;$('tipo').hidden=true}pp=null;shards=[];mode='title';run=null;boss=null;stg=null;ents=[];queue=[];projs=[];col=null;cam.tz=1;cam.tx=W/2;cam.ty=H/2;layers('title');hud(false);st=calc();refresh()}
 function refresh(){
  const n=mready()||'';$('b1').textContent=n;$('b2').textContent=n;$('sv').textContent=fmt(S.seeds);
  $('bestl').textContent=S.runs?`Furthest: ${S.best>=(ROWS+1)*3?'Victory!':'Act '+(Math.floor(S.best/(ROWS+1))+1)+', '+(S.best%(ROWS+1)===ROWS?'the boss':'stop '+(S.best%(ROWS+1)+1))}   ·   Fruitdex ${Object.keys(S.dex).length}/${DEX.length}`:'';
@@ -1694,7 +1755,7 @@ function endRun(won){
  run=null;layers('over');refresh();
  const el=$('se'),t0=performance.now();const step=n=>{const p=Math.min(1,(n-t0)/1000);el.textContent=Math.floor(seeds*(1-(1-p)**3));if(p<1)requestAnimationFrame(step);else bump(el.parentNode)};requestAnimationFrame(step);
 }
-function pause(){if(mode!=='play'&&mode!=='collect')return;prevMode=mode;mode='pause';down=false;layers('paused')}
+function pause(){if((mode!=='play'&&mode!=='collect')||tipOn)return;prevMode=mode;mode='pause';down=false;layers('paused')}
 function resume(){if(mode!=='pause')return;mode=prevMode;layers(null)}
 let bladeSel='knife',bladeFrom='title',cpSlot=0;
 function openBlades(){audio();bladeFrom=mode==='over'?'over':'title';mode='blades';bladeSel=S.blade;$('cpick').hidden=true;$('rpick').hidden=true;renderBlades();layers('blades');sfx('click')}
@@ -1894,6 +1955,35 @@ function renderRecs(){
   <div class="sgrid">${Object.entries(BLADES).map(([id,b])=>{const v=S.bladeBest[id];return`<div class="stile" style="box-shadow:0 4px 0 ${b.c}"><b>${v==null?'-':v?'Rot '+v:'Normal'}</b><span>${b.n}${v==null?' \u00b7 no wins yet':''}</span></div>`}).join('')}</div>
   <p class="sub" style="grid-column:1/-1">Lifetime stats count from this update on. Runs and wins include earlier runs.</p>`;
 }
+// ---- How to play (home screen) ----
+const HOW=[
+ {t:'Slice fruit',k:['fruit','fruit','fruit'],d:'Swipe through fruit to slice it and squeeze out juice. Spend juice in the shop during a run on hearts, perks and abilities.'},
+ {t:'Parry bombs',k:['bomb'],d:'You can\u2019t dodge bombs. When one hangs in the air, a ring closes around it: swipe through it to parry. Swipe just as the ring closes for a perfect parry, which freezes time and hits harder.'},
+ {t:'Avoid the Rot',k:['rot','fruit'],d:'Leave rotten fruit alone: slicing it fills your spoil meter. Missing fresh fruit fills it too. When the meter is full you lose a heart. Lose every heart and the run ends.'},
+ {t:'Tough fruit',k:['armor','thorn'],d:'Armored husks crack after a few hits. Thorn fruit must be sliced the way their arrow points. Later acts bring stranger enemies, and each gets a tip the first time you meet it.'},
+ {t:'Abilities',ic:1,d:'Slicing fruit charges your blade\u2019s ability. When the button in the corner glows, tap it. Each blade starts with its own: Cleave, Juice magnet or Riposte. The shop sometimes sells others.'},
+ {t:'Seeds and the route',k:['pod','pod'],d:'Pick a path on the route map. Seeds you find are at risk until you reach a seed bank; if you die you keep only a quarter of them. Spend seeds on Stand upgrades between runs.'},
+ {t:'Rare fruit',k:['dex'],d:'Glowing rare fruit start a collection challenge: slice it as many times as shown before the timer runs out. Collected fruit become charms (equip them on the Loadout screen) and unlock blade skins.'},
+ {t:'Bosses and Rot levels',k:['shield','cluster'],d:'Each act ends with a boss. Parry its bombs back at it; a perfect parry stuns it so it rises up and you can slice it. Win a run to unlock Rot levels: harder runs that pay more seeds.'}];
+let howI=0,howE=[],howRaf=0;
+function openHow(){mode='how';howI=0;layers('howto');$('howtips').textContent='Show in-game tips again';howPage();sfx('click');if(!howRaf)howRaf=requestAnimationFrame(howLoop)}
+function howPage(){const p=HOW[howI];$('howt').textContent=p.t;$('howd').textContent=p.d;
+ $('howdots').innerHTML=HOW.map((_,i)=>`<i class="${i===howI?'on':''}"></i>`).join('');$('howp').disabled=howI===0;$('hown').textContent=howI===HOW.length-1?'Done':'Next';
+ $('howi').innerHTML=p.ic?['cleave','magnet','riposte','frost'].map(a=>`<span style="--c:${ABIL[a].c}">${ABIL[a].ic}<b>${ABIL[a].n}</b></span>`).join(''):'';$('howc').hidden=!!p.ic;
+ const n=(p.k||[]).length;howE=(p.k||[]).map((k,i)=>{const e=k==='dex'?mk('dex',{d:DM.star}):mk(k);e.x=(i-(n-1)/2)*R*2.9;e.y=0;e.rot=rnd(-.4,.4);if(e.kind==='bomb'){e.state='win';e.wt=0}if(k==='thorn')e.dir=-.6;if(k==='armor')e.hp=2;return e})}
+function howLoop(tn){if(mode!=='how'){howRaf=0;return}
+ const cv=$('howc'),w=cv.clientWidth,h=cv.clientHeight;if(w&&!$('howc').hidden){if(cv.width!==Math.round(w*DPR)){cv.width=Math.round(w*DPR);cv.height=Math.round(h*DPR)}
+  const c=cv.getContext('2d');c.setTransform(DPR,0,0,DPR,0,0);c.clearRect(0,0,w,h);
+  const sc=Math.min(1.1,h/(R*(howE.some(e=>e.kind==="bomb")?4.8:3.4)),w/(R*(howE.length*2.9+1.2)));c.translate(w/2,h/2);c.scale(sc,sc);
+  for(const e of howE){e.y=Math.sin(tn/500+e.x)*R*.12;if(e.kind!=='thorn')e.rot+=.004;if(e.kind==='bomb'&&e.state==='win'){e.wt=(tn/1000)%(e.wl+.5);if(e.wt>e.wl)e.wt=0}}
+  const sv=[ents,halves,stains,boss,col];ents=howE;halves=[];stains=[];boss=null;col=null;
+  try{drawWorld(c,tn)}finally{[ents,halves,stains,boss,col]=sv}}
+ howRaf=requestAnimationFrame(howLoop)}
+$('tohow').onclick=openHow;
+$('howp').onclick=()=>{if(howI>0){howI--;howPage();sfx('click')}};
+$('hown').onclick=()=>{if(howI<HOW.length-1){howI++;howPage();sfx('click')}else{sfx('click');toTitle()}};
+$('howx').onclick=()=>{sfx('click');toTitle()};
+$('howtips').onclick=()=>{S.hints={};save();sfx('pick');$('howtips').textContent='Tips will show again in your next run'};
 function sndIcon(){
  $('snd').innerHTML=`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/>${S.sound?'<path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/>':'<path d="M16 9l6 6M22 9l-6 6"/>'}</svg>`;
  $('snd').setAttribute('aria-label',S.sound?'Sound on':'Sound off');
@@ -1906,7 +1996,6 @@ addEventListener('blur',pause);
 const HINTS={bomb:'Bombs can\u2019t be dodged. Wait for the ring to close, then swipe through to parry!',rot:'Rotten fruit fills your spoil meter if you slice it. Let it fall.',armor:'Armored husks take several hits to crack open.',thorn:'Thorn fruit must be sliced in the direction of its arrow.',split:'Splitters burst into smaller fruit that pop up. Slice the pieces too!',cluster:'Cluster bombs: parry them perfectly, or they burst into 3 mini bombs.',shield:'Shielded bombs can\u2019t be sliced. Only a perfect parry breaks them.',carrier:'Rot carriers release flies that rot your fruit. Slice it fast, then swat the flies!'};
 function update(dt,rdt){
  clock+=dt;
- if(hintT>0){hintT-=rdt;if(hintT<=0)$('hint').hidden=true}
  if(invuln>0)invuln-=rdt;hurtV=Math.max(0,hurtV-rdt*2);
  if(run&&run.bladeDebuff>0)run.bladeDebuff-=dt;
  if(mode==='play'&&stg)stageUpdate(dt,rdt);
@@ -1915,7 +2004,7 @@ function update(dt,rdt){
  if(mode==='title'){menuT-=dt;if(menuT<=0){menuT=rnd(.9,1.6);const r=Math.random();launch(mk(r<.08?'dex':r<.2?'rot':'fruit',r<.08?{d:rollDex()}:{}))}}
  if(mode==='play')for(let i=queue.length-1;i>=0;i--){const q=queue[i];q.t-=dt;if(q.t<=0){queue.splice(i,1);
   if(q.boss){if(boss&&!boss.dying)lob(mk(q.k),boss.x+rnd(-.35,.35)*boss.r,Math.min(H*.9,boss.y-boss.r*.55),q.tx)}
-  else if(stg&&stg.phase==='live'){launch(mk(q.k),q.x);hint(q.k,HINTS[q.k])}}}
+  else if(stg&&stg.phase==='live'){const ne=launch(mk(q.k),q.x);hint(q.k,HINTS[q.k],ne)}}}
  if(mode==='play')ripMark();
  for(const e of ents){
   e.hcd-=dt;e.wob=Math.max(0,e.wob-dt*4);e.t+=dt;
@@ -1932,7 +2021,7 @@ function update(dt,rdt){
   if(magT>0&&!e.dead&&(e.kind==='fruit'||e.kind==='pod'||e.kind==='armor'||e.kind==='thorn')){if(e.mo==null)e.mo=rnd(0,TAU);e.mo+=dt*1.4;const k=Math.min(1,dt*7),tx=W/2+Math.cos(e.mo)*R*2.2,ty=H*.45+Math.sin(e.mo)*R*1.5;e.vx+=((tx-e.x)*3-e.vx)*k;e.vy+=((ty-e.y)*3-e.vy)*k;gm=0}
   e.vy+=G*gm*dt;e.x+=e.vx*dt;e.y+=e.vy*dt;e.rot+=e.vr*dt;
   if(!e.dead&&e.vy>0&&e.y>H+e.r*1.6){e.dead=true;
-   if(playing()&&(e.kind==='fruit'||e.kind==='armor'||e.kind==='split')){run.clean=0;addSpoil(1,clamp(e.x,60,W-60),H-40);sfx('miss');hint('spoil','Missed fruit fills the spoil meter. Fill it and you lose a heart. Slice 10 in a row to clean it.')}}
+   if(playing()&&(e.kind==='fruit'||e.kind==='armor'||e.kind==='split')){run.clean=0;addSpoil(1,clamp(e.x,60,W-60),H-40);sfx('miss');hint('spoil','Missed fruit fills the spoil meter. Fill it and you lose a heart. Slice 10 in a row to clean it.','spoil')}}
   if(e.x<-e.r*4||e.x>W+e.r*4)e.dead=true;
  }
  ents=ents.filter(e=>!e.dead||(col&&col.e===e));
@@ -2144,12 +2233,14 @@ let last=performance.now();
 function frame(t){
  const rdt=Math.min(.05,(t-last)/1000);last=t;
  let dt=rdt;if(freeze>0){freeze-=rdt;dt=0}
- if(frostT>0&&mode==='play'){frostT-=rdt;dt*=.35}
- if(magT>0&&mode==='play')magT-=rdt;
+ tipTick(rdt);
+ if(tipOn){dt=0;freeze=Math.max(freeze,0)}
+ if(frostT>0&&mode==='play'&&!tipOn){frostT-=rdt;dt*=.35}
+ if(magT>0&&mode==='play'&&!tipOn)magT-=rdt;
  if(run&&mode!=='pause'&&mode!=='over')run.time+=rdt;
  if(cleaveFx){cleaveFx.t+=rdt;if(cleaveFx.t>.45)cleaveFx=null}
- if(mode==='pause')dt=0;
- try{update(dt,mode==='pause'?0:rdt)}catch(err){console.error(err)}
+ if(mode==='pause'||tipOn)dt=0;
+ try{update(dt,mode==='pause'||tipOn?0:rdt)}catch(err){console.error(err)}
  render();
  requestAnimationFrame(frame);
 }
@@ -2176,7 +2267,7 @@ window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.ho
 if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'))addEventListener('load',()=>{
  const had=!!navigator.serviceWorker.controller;let reg=null,pend=false;
  // Reload into a new version only from a menu, never in the middle of a run.
- const safe=()=>{try{return['title','over','dex','meta','blades','recs'].includes(mode)}catch(_){return true}};
+ const safe=()=>{try{return['title','over','dex','meta','blades','recs','how'].includes(mode)}catch(_){return true}};
  const tryReload=()=>{if(pend&&safe()&&!document.hidden){pend=false;location.reload()}};
  navigator.serviceWorker.addEventListener('controllerchange',()=>{if(had){pend=true;tryReload()}});
  setInterval(tryReload,1500);

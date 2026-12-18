@@ -31,7 +31,7 @@ APP_SCRIPT = """<script>
 if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'))addEventListener('load',()=>{
  const had=!!navigator.serviceWorker.controller;let reg=null,pend=false;
  // Reload into a new version only from a menu, never in the middle of a run.
- const safe=()=>{try{return['title','over','dex','meta','blades','recs'].includes(mode)}catch(_){return true}};
+ const safe=()=>{try{return['title','over','dex','meta','blades','recs','how'].includes(mode)}catch(_){return true}};
  const tryReload=()=>{if(pend&&safe()&&!document.hidden){pend=false;location.reload()}};
  navigator.serviceWorker.addEventListener('controllerchange',()=>{if(had){pend=true;tryReload()}});
  setInterval(tryReload,1500);
