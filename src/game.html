@@ -516,7 +516,7 @@ const mready=()=>META.filter(m=>!mmax(m)&&S.seeds>=mcost(m)).length;
 const ABIL={
  cleave:{n:'Cleave',d:'A giant slash across the whole board. Slices every fresh fruit, bounces bombs high and resets their fuses, and hurts the boss.',cost:20,sd:'Slice every fruit. Bombs bounce up high with fresh fuses.',c:'#3a8ef0',ic:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M2 21C7 13 13 7 22 2l-3 6C14 13 8 17 2 21z"/><path d="M5 22c5-4 10-8 14-14l-1 5c-3 4-7 7-13 9z" opacity=".6"/></svg>'},
  frost:{n:'Frost',d:'Slows time to a crawl for 4 seconds.',cost:22,sd:'Slow time for 4 seconds.',c:'#2ab0d0',ic:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 2v20M3.3 7l17.4 10M3.3 17 20.7 7M9 3.5l3 3 3-3M9 20.5l3-3 3 3"/></svg>'},
- magnet:{n:'Juice magnet',d:'Pulls fresh fruit to the center and holds it for 3 seconds. Fruit cut in the magnet give 2.5x juice and sometimes a seed.',cost:16,sd:'Pull fruit in. They give 2.5x juice and sometimes seeds.',c:'#ff8a1f',ic:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 3h5v9a3 3 0 0 0 6 0V3h5v9a8 8 0 0 1-16 0z"/><path d="M4 3h5v3H4zm11 0h5v3h-5z" fill="#fff4"/></svg>'},
+ magnet:{n:'Juice magnet',d:'Pulls fresh fruit to the center and holds it for 3 seconds. Fruit cut in the magnet give 2.5x juice and sometimes a seed. Bombs and rotten fruit are pushed away.',cost:16,sd:'Pull fruit in. They give 2.5x juice and sometimes seeds.',c:'#ff8a1f',ic:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 3h5v9a3 3 0 0 0 6 0V3h5v9a8 8 0 0 1-16 0z"/><path d="M4 3h5v3H4zm11 0h5v3h-5z" fill="#fff4"/></svg>'},
  riposte:{n:'Riposte',d:'Arms 4 auto-parries: the next 4 bombs (marked with a pink X) are parried perfectly by themselves.',cost:20,sd:'Auto-parry the next 4 bombs perfectly.',c:'#e5397a',ic:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2 4 5v6c0 5 3.5 9 8 11 4.5-2 8-6 8-11V5z"/><path d="M8 13l3 3 5-7" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>'},
 };
 // Rot levels: unlocked by winning; each level keeps every twist below it.
@@ -1160,13 +1160,15 @@ function lob(e,x0,y0,tx0){
  if(e.kind==='bomb')e.ws=(ta-.1)*(RL(2)?.9:1);
  ents.push(e);return e;
 }
-const THREAT={rot:1,armor:1.5,thorn:1.5,split:1.5,bomb:2,cluster:3,shield:2.5,mini:1,carrier:2,fly:.5};
+const THREAT={rot:1,armor:2,thorn:2,split:1.5,bomb:2,cluster:3,shield:2.5,mini:1,carrier:2,fly:.5};
 const thOf=e=>e.kind==='bomb'?THREAT[e.sub||'bomb']:THREAT[e.kind]||0;
 function threatNow(){let t=0;for(const e of ents)if(!e.dead)t+=thOf(e);for(const q of queue)t+=THREAT[q.k]||0;return t}
 function budget(){return[5,8,11][Math.min(run.act,2)]+(stg&&stg.type==='elite'?2+(RL(5)?2:0):0)+(stg&&stg.type==='boss'?3:0)+(RL(7)?2:0)}
+const enemyCap=()=>[4,5,6][Math.min(run.act,2)]+(RL(7)?1:0);
+const enemyNow=()=>ents.filter(e=>!e.dead&&e.kind!=='fly'&&thOf(e)>0).length+queue.filter(q=>THREAT[q.k]).length;
 const objCap=()=>[9,11,13][Math.min(run.act,2)]+(stg&&stg.type==='elite'?1:0)+(RL(7)?1:0);
 // Splitters ({id:'split',act:0,n:'Splitters'}) are switched off for now; add them back here to re-enable.
-const NEWE=[{id:'cluster',act:1,n:'Cluster bombs'},{id:'carrier',act:1,n:'Rot carriers'},{id:'shield',act:2,n:'Shielded bombs'}];
+const NEWE=[{id:'cluster',act:1,n:'Cluster bombs'},{id:'carrier',act:2,n:'Rot carriers'},{id:'shield',act:2,n:'Shielded bombs'}];
 function pickFeatured(type){
  if(type!=='fight'&&type!=='elite')return[];
  if(run.act===0&&run.row<1)return[];
@@ -1186,14 +1188,14 @@ function wave(){
  const rt=rates();let n=Math.max(1,Math.round((1+Math.random()*1.6)*rt.size));
  const live=ents.filter(e=>!e.dead).length+queue.length,room=objCap()-live;if(room<=0)return;n=Math.min(n,room);
  const salvo=n>=3&&Math.random()<.3,side=Math.random()<.5;
- let bombs=ents.filter(e=>e.kind==='bomb'&&!e.dead).length+queue.filter(q=>THREAT[q.k]>=2&&/bomb|cluster|shield/.test(q.k)).length,thr=threatNow();const B=budget();
+ let bombs=ents.filter(e=>e.kind==='bomb'&&!e.dead).length+queue.filter(q=>THREAT[q.k]>=2&&/bomb|cluster|shield/.test(q.k)).length,thr=threatNow(),en=enemyNow();const B=budget(),EC=enemyCap();
  for(let i=0;i<n;i++){
   let r=Math.random(),k='fruit';
   if(rt.pod&&(r-=rt.pod)<0)k='pod';
   else if((r-=rt.bomb)<0){if(bombs<rt.maxB){k='bomb';bombs++;const q=Math.random();if(q<rt.cluster)k='cluster';else if(q<rt.cluster+rt.shield)k='shield'}}
   else if((r-=rt.rot)<0)k='rot';else if((r-=rt.armor)<0)k='armor';else if((r-=rt.thorn)<0)k='thorn';
   else if(rt.split&&(r-=rt.split)<0)k='split';else if(rt.carrier&&(r-=rt.carrier)<0)k='carrier';
-  const c=THREAT[k]||0;if(c&&thr+c>B)k='fruit';else thr+=c;
+  const c=THREAT[k]||0;if(c&&(thr+c>B||en>=EC))k='fruit';else if(c){thr+=c;en++}
   const x=salvo?(side?W*(.15+i/n*.7):W*(.85-i/n*.7)):undefined;
   queue.push({t:salvo?i*.14:rnd(0,.2),k,x});
  }
@@ -1702,8 +1704,7 @@ function hitEnt(e,a){
  if(k==='thorn'){
   const diff=Math.abs(Math.atan2(Math.sin(a-e.dir),Math.cos(a-e.dir)));
   if(st.thornProof||diff<.95)return kill(e,a,'blade');
-  e.hcd=.35;sfx('thorn');e.vy=Math.min(e.vy,0)-160;e.wob=1;burst(e.x,e.y,'#ff5a3a',10,300,3,1);text(e.x,e.y-e.r*1.4,'Wrong way!','#ff7a5a',22,.8);
-  if(playing())addSpoil(2,e.x,e.y-e.r*2);return;
+  e.hcd=.35;sfx('thorn');e.vy=Math.min(e.vy,0)-160;e.wob=1;burst(e.x,e.y,'#ff5a3a',10,300,3,1);text(e.x,e.y-e.r*1.4,'Wrong way!','#ff7a5a',22,.8);return;
  }
  if(k==='bomb'){
   if(!run)return;
@@ -2007,10 +2008,11 @@ function update(dt,rdt){
   if(e.kind==='pod'&&!e.dead&&Math.random()<dt*8)parts.push({x:e.x+rnd(-e.r,e.r),y:e.y+rnd(-e.r,e.r),vx:0,vy:-30,r:rnd(2,4),c:'#ffe680',life:.5,t:0,k:2});
   if(e.kind==='dex'&&!e.dead&&Math.random()<dt*16)parts.push({x:e.x+rnd(-e.r,e.r),y:e.y+rnd(-e.r,e.r),vx:0,vy:-20,r:rnd(3,6),c:e.v&&Math.random()<.6?VAR[e.v].c:RAR[e.d.r].c,life:.5,t:0,k:2});
   if(col&&col.e===e)continue;
+  if(magT>0&&!e.dead&&mode==='play'&&(e.kind==='bomb'||e.kind==='rot'||e.kind==='carrier'||e.kind==='fly')){const dx=e.x-W/2,dy=e.y-H*.45,d=Math.hypot(dx,dy)||1,Rm=R*4.6;if(d<Rm){const f=(1-d/Rm)*1100*dt;e.x+=dx/d*f;e.y+=dy/d*f-f*.45;e.vx+=dx/d*f*3;e.vy=Math.min(e.vy,e.vy-f*1.5)}}
   if(magT>0&&!e.dead&&(e.kind==='fruit'||e.kind==='pod'||e.kind==='armor'||e.kind==='thorn')){if(e.mo==null)e.mo=rnd(0,TAU);e.mo+=dt*1.4;const k=Math.min(1,dt*7),tx=W/2+Math.cos(e.mo)*R*2.2,ty=H*.45+Math.sin(e.mo)*R*1.5;e.vx+=((tx-e.x)*3-e.vx)*k;e.vy+=((ty-e.y)*3-e.vy)*k;gm=0}
   e.vy+=G*gm*dt;e.x+=e.vx*dt;e.y+=e.vy*dt;e.rot+=e.vr*dt;
   if(!e.dead&&e.vy>0&&e.y>H+e.r*1.6){e.dead=true;
-   if(playing()&&(e.kind==='fruit'||e.kind==='armor'||e.kind==='split')){run.clean=0;addSpoil(1,clamp(e.x,60,W-60),H-40);sfx('miss');hint('spoil','Missed fruit fills the spoil meter. Fill it and you lose a heart. Slice 10 in a row to clean it.','spoil')}}
+   if(playing()&&(e.kind==='fruit'||e.kind==='armor'||e.kind==='thorn'||e.kind==='split')){run.clean=0;addSpoil(1,clamp(e.x,60,W-60),H-40);sfx('miss');hint('spoil','Missed fruit fills the spoil meter. Fill it and you lose a heart. Slice 10 in a row to clean it.','spoil')}}
   if(e.x<-e.r*4||e.x>W+e.r*4)e.dead=true;
  }
  ents=ents.filter(e=>!e.dead||(col&&col.e===e));
