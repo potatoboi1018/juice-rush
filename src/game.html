@@ -871,9 +871,10 @@ function launch(e,x){
  if(e.kind==='bomb')e.ws=-vy/G-.12;
  ents.push(e);sfx('toss');return e;
 }
-function lob(e,x0,y0){
- const ta=rnd(.42,.6),tx=rnd(W*.15,W*.55);e.x=x0;e.y=y0;e.vy=-G*ta*.9;e.vx=(tx-x0)/ta;
- if(e.kind==='bomb')e.ws=ta*.9-.05;
+function lob(e,x0,y0,tx0){
+ const h=Math.max(H*.2,y0-H*rnd(.2,.36)),vy=-Math.sqrt(2*G*h),ta=-vy/G,tx=tx0??rnd(W*.12,W*.88);
+ e.x=x0;e.y=y0;e.vy=vy;e.vx=(tx-x0)/(ta*1.5);
+ if(e.kind==='bomb')e.ws=ta-.1;
  ents.push(e);return e;
 }
 const THREAT={rot:1,armor:1.5,thorn:1.5,split:1.5,bomb:2,cluster:3,shield:2.5,mini:1,carrier:2,fly:.5};
@@ -1286,17 +1287,18 @@ function armorFx(e,a){
 /* ================= boss ================= */
 function spawnBoss(){
  const b=bossDef();
- boss={id:b.id,name:b.name,pal:b.pal,iv:b.iv,crown:b.crown,hat:b.hat,atkT:b.atk,armor:b.armor||0,x:W+H*.3,y:H*.45,hx:W*.8,hy:H*.42,r:H*.2*(b.big||1),hp:b.hp,max:b.hp,atk:2.2,cnt:0,stun:0,hit:0,dying:0,t:0,throwT:0,fruitT:1,p2:0,hcd:0,poke:-9};
- sfx('roar');shake=12;hint('boss','Parry its bombs back at it. A perfect parry stuns it. Then slice it!');
+ boss={id:b.id,name:b.name,pal:b.pal,iv:b.iv,crown:b.crown,hat:b.hat,atkT:b.atk,armor:b.armor||0,up:0,x:W/2,y:H*1.5,hx:W/2,hy:H*.97,r:H*.24*(b.big||1),hp:b.hp,max:b.hp,atk:2.2,cnt:0,stun:0,hit:0,dying:0,t:0,throwT:0,fruitT:1,p2:0,hcd:0,poke:-9};
+ sfx('roar');shake=12;hint('boss','Parry its bombs back at it. A perfect parry stuns it and it rises up. Then slice it!');
  if(b.armor)hint('knight','The Coconut Knight\u2019s armor blocks most damage. Perfect parries stun it and open it up.');
 }
 function bossUpdate(dt){
- const b=boss;if(!b)return;b.t+=dt;b.hcd-=dt;b.hit=Math.max(0,b.hit-dt*4);b.throwT=Math.max(0,b.throwT-dt);
+ const b=boss;if(!b)return;b.t+=dt;
+ b.up+=((b.stun>0||b.dying>0?1:0)-b.up)*Math.min(1,dt*(b.stun>0||b.dying>0?5:2.5));
+ b.hy=H*.97+(H*.56-H*.97)*b.up;b.y+=(b.hy+Math.sin(b.t*1.4)*H*.015-b.y)*Math.min(1,dt*6);b.x+=(W/2+Math.sin(b.t*.6)*W*.04-b.x)*Math.min(1,dt*2);b.hcd-=dt;b.hit=Math.max(0,b.hit-dt*4);b.throwT=Math.max(0,b.throwT-dt);
  if(b.dying>0){b.dying-=dt;if(Math.random()<dt*14){const x=b.x+rnd(-b.r,b.r),y=b.y+rnd(-b.r,b.r);burst(x,y,ri(['#b8e04a','#ffcf3a','#8fa23a']),12,400,5,1);sfx('squish',.6);shake=Math.max(shake,8)}
   if(b.dying<=0){flash=1;shake=30;sfx('boom');burst(b.x,b.y,'#8fa23a',60,700,8);burst(b.x,b.y,'#ffcf3a',30,500,5,2);stain(b.x,b.y,'#6b7a1e',b.r*1.4,0);
    addJuice(60*(run.act+1),b.x,b.y,14,'#ffe14a');run.stats.bosses++;boss=null;stg.phase='clear';stg.clearT=0;ents.forEach(e=>{if(e.kind==='bomb'&&!e.dead)fizzle(e)})}
   return}
- b.x+=(b.hx-b.x)*Math.min(1,dt*2);b.y=b.hy+Math.sin(b.t*1.4)*H*.035;
  if(!b.p2&&b.hp<=b.max*.5){b.p2=1;sfx('roar');banner('It\u2019s angry!','#ff5a3a',1.2);shake=14}
  if(b.stun>0){b.stun-=dt;return}
  b.atk-=dt;
@@ -1305,11 +1307,11 @@ function bossUpdate(dt){
   if(threatNow()+plan.reduce((a,q)=>a+(THREAT[q.k]||0),0)>budget()+2){b.atk=.4}
   else{b.cnt++;b.throwT=.3;b.atk=b.iv*(b.p2?.72:1)*rnd(.85,1.15);for(const q of plan)queue.push({...q,boss:1})}
  }
- b.fruitT-=dt;if(b.fruitT<=0){b.fruitT=rnd(1.3,2);launch(mk('fruit'),rnd(W*.08,W*.5))}
+ b.fruitT-=dt;if(b.fruitT<=0){b.fruitT=rnd(1.3,2);launch(mk('fruit'),rnd(W*.1,W*.9))}
 }
 function bossPlan(b){
  const p=b.p2,n=b.cnt+1,out=[];
- if(b.atkT==='swarm'){const m=p?5:3+(Math.random()<.5);for(let i=0;i<m;i++)out.push({t:i*.17,k:'mini'});if(n%3===0)out.push({t:.5,k:'rot'})}
+ if(b.atkT==='swarm'){const m=p?4:3,xs=Array.from({length:m},(_,i)=>W*(.14+i/(m-1)*.72)).sort(()=>Math.random()-.5);for(let i=0;i<m;i++)out.push({t:i*.42,k:'mini',tx:xs[i]});if(n%3===0)out.push({t:.5,k:'rot'})}
  else if(b.atkT==='knight'){out.push({t:0,k:p&&Math.random()<.4?'cluster':'bomb'});if(p&&Math.random()<.4)out.push({t:.3,k:'bomb'});if(n%3===0)out.push({t:.15,k:'armor'})}
  else if(b.atkT==='monarch'){out.push({t:0,k:Math.random()<.3?'shield':'bomb'});if(p&&Math.random()<.45)out.push({t:.26,k:'bomb'});if(n%3===0)out.push({t:.15,k:Math.random()<.5?'carrier':'armor'})}
  else if(b.atkT==='melon'){out.push({t:0,k:Math.random()<.6?'cluster':'bomb'});if(p&&Math.random()<.35)out.push({t:.3,k:'bomb'});if(n%3===0)out.push({t:.2,k:'carrier'})}
@@ -1382,10 +1384,9 @@ function move(p){
     if(!segHit(a,b,e.x,e.y,e.r*(e.kind==='bomb'?.85:e.kind==='fly'?2:1)+br))continue;
     hitEnt(e,ang);if(mode==='collect')break;
    }
-   if(boss&&!boss.dying&&boss.hcd<=0&&mode==='play'&&segHit(a,b,boss.x,boss.y,boss.r*.9)){
+   if(boss&&!boss.dying&&boss.hcd<=0&&mode==='play'&&boss.up>.6&&segHit(a,b,boss.x,boss.y,boss.r*.9)){
     boss.hcd=.1;
     if(boss.stun>0){hitBoss(1.3*st.bossDmg,0);for(let i=0;i<6;i++)parts.push({x:b.x,y:b.y,vx:rnd(-200,200),vy:rnd(-300,0),r:rnd(3,6),c:'#b8e04a',life:.6,t:0,k:0})}
-    else if(clock-boss.poke>.6){boss.poke=clock;sfx('clank');burst(b.x,b.y,'#ffffff',6,250,2,1);text(b.x,b.y,'Too tough! Parry its bombs','#ffffff',18,.9)}
    }
   }
   const prev=trail.length>2?trail[trail.length-3]:null;
@@ -1525,7 +1526,7 @@ function update(dt,rdt){
  if(mode==='dying'){dieT+=rdt;dt*=.25;if(dieT>1.8){endRun(false);return}}
  if(mode==='title'){menuT-=dt;if(menuT<=0){menuT=rnd(.9,1.6);const r=Math.random();launch(mk(r<.08?'dex':r<.2?'rot':'fruit',r<.08?{d:rollDex()}:{}))}}
  if(mode==='play')for(let i=queue.length-1;i>=0;i--){const q=queue[i];q.t-=dt;if(q.t<=0){queue.splice(i,1);
-  if(q.boss){if(boss&&!boss.dying)lob(mk(q.k),boss.x-boss.r*.6,boss.y+(q.k==='bomb'?0:boss.r*.3))}
+  if(q.boss){if(boss&&!boss.dying)lob(mk(q.k),boss.x+rnd(-.35,.35)*boss.r,Math.min(H*.9,boss.y-boss.r*.55),q.tx)}
   else if(stg&&stg.phase==='live'){launch(mk(q.k),q.x);hint(q.k,HINTS[q.k])}}}
  for(const e of ents){
   e.hcd-=dt;e.wob=Math.max(0,e.wob-dt*4);e.t+=dt;
@@ -1629,10 +1630,10 @@ function bossSpr(b){return spr(b.pal.id,b.r,cc=>drawWhole(cc,b.pal,b.r))}
 function drawBoss(c,b,tn){
  const s=bossSpr(b),r=b.r;
  c.save();c.translate(b.x,b.y);
- const sq=b.throwT>0?1+Math.sin(b.throwT/.3*Math.PI)*.08:1;c.scale(2-sq,sq);
+ const sq=b.throwT>0?1+Math.sin(b.throwT/.3*Math.PI)*.08:1,sc=.78+.28*b.up;c.scale((2-sq)*sc,sq*sc);
  if(b.dying>0)c.translate(rnd(-6,6),rnd(-6,6));
  const gr=c.createRadialGradient(0,0,r*.8,0,0,r*1.5);gr.addColorStop(0,'rgba(140,190,40,.35)');gr.addColorStop(1,'rgba(140,190,40,0)');c.fillStyle=gr;c.beginPath();c.arc(0,0,r*1.5,0,TAU);c.fill();
- c.rotate(Math.sin(b.t*1.1)*.05);blit(c,s);
+ c.rotate(Math.sin(b.t*1.1)*.05);blit(c,s);if(b.up<.99){c.globalAlpha=(1-b.up)*.38;blit(c,sil(s,'#120800'));c.globalAlpha=1}
  if(b.hit>0){c.globalAlpha=b.hit*.7;blit(c,sil(s,'#ffffff'));c.globalAlpha=1}
  if(b.hat==='helm'){c.save();c.fillStyle=b.crown;c.strokeStyle='#1a0a04';c.lineWidth=r*.04;c.beginPath();c.arc(0,-r*.2,r*.98,Math.PI*1.08,Math.PI*1.92);c.lineTo(r*.9,-r*.02);c.lineTo(-r*.9,-r*.02);c.closePath();c.fill();c.stroke();c.fillStyle='#ffffff40';c.fillRect(-r*.7,-r*.75,r*1.4,r*.08);c.fillStyle='#1a0a04';c.fillRect(-r*.75,-r*.32,r*1.5,r*.1);c.fillStyle='#d0d8e8';for(const x of[-.6,-.2,.2,.6]){c.beginPath();c.arc(x*r,-r*.55,r*.045,0,TAU);c.fill()}c.fillStyle=b.stun>0?'#ffe14a':'#c02020';c.beginPath();c.moveTo(0,-r*1.18);c.lineTo(r*.12,-r*1.55);c.lineTo(-r*.12,-r*1.55);c.closePath();c.fill();c.restore()}
  else if(b.hat==='mold'){c.save();c.fillStyle='#8ac040';for(const[x,y,q]of[[-.5,-.5,.2],[.3,-.65,.16],[.6,.1,.14],[-.65,.25,.12],[0,-.9,.22]]){c.globalAlpha=.85;c.beginPath();c.arc(x*r,y*r,q*r,0,TAU);c.fill();c.fillStyle='#c0e070';c.beginPath();c.arc(x*r-q*r*.3,y*r-q*r*.3,q*r*.35,0,TAU);c.fill();c.fillStyle='#8ac040'}c.globalAlpha=1;c.restore()}
@@ -1654,7 +1655,7 @@ function drawBoss(c,b,tn){
 function drawWorld(c,tn,silCol){
  const S2=s=>silCol?sil(s,silCol):s;
  if(!silCol){for(const s of stains){c.globalAlpha=.5*(1-(s.t/s.life)**2);c.fillStyle=s.c;for(const[dx,dy,r]of s.b){c.beginPath();c.arc(s.x+dx,s.y+dy,r,0,TAU);c.fill()}}c.globalAlpha=1}
- if(boss){if(silCol){c.save();c.translate(boss.x,boss.y);blit(c,sil(bossSpr(boss),silCol));c.restore()}else drawBoss(c,boss,tn)}
+ if(boss){if(silCol){c.save();c.translate(boss.x,boss.y);blit(c,sil(bossSpr(boss),silCol));c.restore()}else{drawBoss(c,boss,tn);const f=(1-boss.up)*.72;if(f>.01){const gr=c.createLinearGradient(0,H*.5,0,H);gr.addColorStop(0,'rgba(14,6,0,0)');gr.addColorStop(.45,`rgba(14,6,0,${f*.7})`);gr.addColorStop(1,`rgba(14,6,0,${f})`);c.fillStyle=gr;c.fillRect(0,H*.5,W,H*.5)}}}
  for(const h of halves){c.save();c.translate(h.x,h.y);c.rotate(h.rot);blit(c,S2(h.img));c.restore()}
  for(const e of ents){
   if(e.dead&&!(col&&col.e===e&&col.state==='lost'))continue;
